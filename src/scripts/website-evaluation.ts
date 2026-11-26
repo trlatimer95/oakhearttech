@@ -29,12 +29,43 @@ let widgetId: string | undefined;
 
 // ---------------------------------------------------------------- Turnstile
 
+// The bot check runs only when someone presses Evaluate, never on page load, so a visitor who is just reading
+// never sees a "Verify you are human" box. Most people pass silently; a few are asked to tick the box.
+
+let turnstileReady: Promise<void> | null = null;
+let onToken: ((token: string) => void) | null = null;
+let needsTick = false;
+
+function showHint(show: boolean) {
+  $('eval-hint')?.classList.toggle('hidden', !show);
+  $('eval-progress')?.classList.toggle('hidden', show);
+}
+
 function loadTurnstile(form: HTMLFormElement): Promise<void> {
-  return new Promise((resolve) => {
+  turnstileReady ??= new Promise((resolve) => {
     const render = () => {
       const box = $('eval-turnstile');
       if (!box || !window.turnstile) return resolve();
-      widgetId = window.turnstile.render(box, { sitekey: form.dataset.turnstileKey, theme: 'dark', appearance: 'interaction-only', action: 'evaluate' });
+      widgetId = window.turnstile.render(box, {
+        sitekey: form.dataset.turnstileKey,
+        theme: 'dark',
+        appearance: 'interaction-only',
+        execution: 'execute',
+        action: 'evaluate',
+        callback: (token: string) => onToken?.(token),
+        'error-callback': () => {
+          onToken?.('');
+          return true; // handled here; the server's reply explains what to do
+        },
+        'timeout-callback': () => onToken?.(''),
+        'before-interactive-callback': () => {
+          needsTick = true;
+          track('check_shown');
+          showHint(true);
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        },
+        'after-interactive-callback': () => showHint(false),
+      });
       resolve();
     };
     if (window.turnstile) return render();
@@ -45,16 +76,59 @@ function loadTurnstile(form: HTMLFormElement): Promise<void> {
     s.onerror = () => resolve();
     document.head.appendChild(s);
   });
+  return turnstileReady;
 }
 
-async function turnstileToken(): Promise<string> {
-  // The widget solves itself in the background; wait up to ~8 seconds for it.
-  for (let i = 0; i < 40; i++) {
-    const t = window.turnstile?.getResponse(widgetId);
-    if (t) return t;
-    await new Promise((r) => setTimeout(r, 200));
-  }
-  return '';
+function turnstileToken(): Promise<string> {
+  return new Promise((resolve) => {
+    const box = $('eval-turnstile');
+    if (!box || !window.turnstile || widgetId === undefined) return resolve('');
+    needsTick = false;
+    // The silent check gets 10 seconds. Someone asked to tick the box gets two minutes to do it.
+    let waited = 0;
+    const timer = setInterval(() => {
+      waited += 250;
+      if (waited >= (needsTick ? 120_000 : 10_000)) finish('');
+    }, 250);
+    const finish = (token: string) => {
+      clearInterval(timer);
+      onToken = null;
+      showHint(false);
+      resolve(token);
+    };
+    onToken = finish;
+    try {
+      window.turnstile.execute(box);
+    } catch {
+      finish('');
+    }
+  });
+}
+
+// ---------------------------------------------------------------- Funnel counts
+
+// Adds one to a daily count on the server (see /api/evaluate/event in worker/index.ts), at most once per page view
+// for each step. It sends the step and where the visitor came from, nothing else.
+const tracked = new Set<string>();
+
+function source(): string {
+  const ua = navigator.userAgent;
+  const q = new URLSearchParams(location.search);
+  if (/Instagram/.test(ua)) return 'instagram';
+  if (/FBAN|FBAV|FB_IAB/.test(ua) || q.has('fbclid')) return 'facebook';
+  if (q.has('gclid') || q.has('gbraid') || q.has('wbraid')) return 'google';
+  return 'other';
+}
+
+function track(event: 'view' | 'focus' | 'submit' | 'check_shown' | 'check_failed' | 'result') {
+  if (tracked.has(event)) return;
+  tracked.add(event);
+  fetch('/api/evaluate/event', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, source: source() }),
+    keepalive: true,
+  }).catch(() => {});
 }
 
 // ---------------------------------------------------------------- Progress list
@@ -230,13 +304,14 @@ function showError(msg: string) {
   e.classList.toggle('hidden', !msg);
 }
 
-async function run(form: HTMLFormElement) {
+async function run() {
   const input = $<HTMLInputElement>('eval-url')!;
   const button = $<HTMLButtonElement>('eval-submit')!;
   const value = input.value.trim();
   showError('');
   if (!value) return showError('Enter your website address, like yourbusiness.com.');
 
+  track('submit');
   button.disabled = true;
   button.textContent = 'Evaluating…';
   const host = value.replace(/^[a-z]+:\/\//i, '').split(/[/?#]/)[0].toLowerCase();
@@ -255,10 +330,12 @@ async function run(form: HTMLFormElement) {
 
   try {
     const token = await turnstileToken();
+    if (!token) track('check_failed');
     const quick = await post<EvaluationResult>('/api/evaluate', { url: value, token });
     clearInterval(ticker);
     QUICK_STEPS.forEach((_, i) => setStep(i, 'done'));
     render(quick);
+    track('result');
     trackConversion('evaluationRun');
     if (!quick.complete) {
       setStep(4, 'run');
@@ -281,9 +358,8 @@ async function run(form: HTMLFormElement) {
   } finally {
     button.disabled = false;
     button.textContent = 'Evaluate my site →';
-    window.turnstile?.reset(widgetId); // tokens are single-use
+    if (widgetId !== undefined) window.turnstile?.reset(widgetId); // tokens are single-use
   }
-  void form;
 }
 
 // ---------------------------------------------------------------- Report request (Web3Forms)
@@ -354,11 +430,21 @@ function initLeadForm() {
 export function initEvaluation() {
   const form = $<HTMLFormElement>('eval-form');
   if (!form) return;
-  const ready = loadTurnstile(form);
+  track('view');
+  $('eval-url')?.addEventListener('focus', () => track('focus'), { once: true });
+  // Fetch the bot check when the visitor first touches the form, so it's ready by the time they press Evaluate.
+  ['focusin', 'pointerdown', 'touchstart'].forEach((t) => form.addEventListener(t, () => void loadTurnstile(form), { once: true, passive: true }));
+  let running = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    await ready;
-    run(form);
+    if (running) return;
+    running = true;
+    try {
+      await loadTurnstile(form);
+      await run();
+    } finally {
+      running = false;
+    }
   });
   // Allow links like /website-evaluation?site=example.com to prefill the box.
   const pre = new URLSearchParams(location.search).get('site');

@@ -49,6 +49,9 @@ const turnstileKey = import.meta.env.MODE === 'development' ? TEST_KEY : site.tu
           Evaluate my site →
         </button>
       </div>
+      <p id="eval-hint" role="status" class="mt-3 hidden rounded-lg bg-white/10 px-4 py-3 text-[0.95rem] text-white">
+        One quick step: tick the box below and your evaluation starts.
+      </p>
       <div id="eval-turnstile" class="mt-3 min-h-[1px]"></div>
       <p class="mt-3 text-sm text-[#b8c1d4]">Free. No email needed to see results. Checks only public information.</p>
       <p id="eval-error" role="alert" class="mt-3 hidden rounded-lg bg-[#3a1d1d] px-4 py-3 text-[0.95rem] text-[#ffd9d4]"></p>

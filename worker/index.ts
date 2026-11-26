@@ -3,7 +3,8 @@
 //
 //   POST /api/evaluate         { url, token }  quick checks, returns a partial result with the speed test pending
 //   POST /api/evaluate/speed   { id }          runs PageSpeed and returns the finished result
-//   POST /api/evaluate/lead    { id, name, email }  marks that the visitor asked for the full report, emails them a link
+//   POST /api/evaluate/event   { event, source }  adds one to a daily funnel count (no visitor information)
+//   POST /api/evaluate/lead   { id, name, email }  marks that the visitor asked for the full report, emails them a link
 //   GET  /api/report/<id>                      printable report, password protected (for Tyler)
 //   GET  /api/report/<id>?k=<sig>              the same report for the visitor, from the signed link in their email
 
@@ -18,6 +19,12 @@ const json = (body: unknown, status = 200) =>
 const fail = (error: string, status: number) => json({ error }, status);
 
 const ID = /^[0-9a-f-]{36}$/;
+
+// Funnel steps the evaluation page reports (src/scripts/website-evaluation.ts), counted per day and source.
+//   view: page opened · focus: tapped the address box · submit: pressed Evaluate with an address
+//   check_shown: the bot check asked for a tick · check_failed: the bot check never passed · result: results shown
+const EVENTS = ['view', 'focus', 'submit', 'check_shown', 'check_failed', 'result'];
+const SOURCES = ['facebook', 'instagram', 'google', 'other'];
 
 async function readJson(req: Request): Promise<Record<string, unknown> | null> {
   if (!(req.headers.get('Content-Type') ?? '').includes('application/json')) return null;
@@ -57,6 +64,21 @@ async function handle(req: Request, env: Env): Promise<Response> {
   if (origin && origin !== url.origin) return fail('Not allowed.', 403);
   const body = await readJson(req);
   if (!body) return fail('Bad request.', 400);
+
+  if (path === '/api/evaluate/event') {
+    const event = String(body.event ?? '');
+    const source = String(body.source ?? '');
+    if (!EVENTS.includes(event) || !SOURCES.includes(source)) return fail('Bad request.', 400);
+    const day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); // YYYY-MM-DD
+    try {
+      await env.DB.prepare('INSERT INTO evaluation_events (day, event, source, count) VALUES (?, ?, ?, 1) ON CONFLICT (day, event, source) DO UPDATE SET count = count + 1')
+        .bind(day, event, source)
+        .run();
+    } catch (e) {
+      console.error('event', e); // counting must never get in a visitor's way
+    }
+    return json({ ok: true });
+  }
 
   if (path === '/api/evaluate') {
     const target = normalizeUrl(String(body.url ?? ''));
@@ -130,5 +152,6 @@ export default {
   // Weekly clean-up: evaluations are kept for 12 months (see the privacy policy).
   async scheduled(_event, env): Promise<void> {
     await env.DB.prepare('DELETE FROM evaluations WHERE created_at < ?').bind(Date.now() - 365 * 86_400_000).run();
+    await env.DB.prepare("DELETE FROM evaluation_events WHERE day < date('now', '-365 days')").run();
   },
 } satisfies ExportedHandler<Env>;
