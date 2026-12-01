@@ -376,7 +376,7 @@ export const services: Service[] = [
     price: 'Quoted after discovery',
     priceNote: `Quoted as a fixed price once the scope is clear, after a short paid discovery for anything large. Cost scales with size: a small tool costs a fraction of a full platform build. ${TAX}`,
     metaDescription:
-      'Custom software development for small and mid-size businesses: internal tools, portals, web applications and websites, with code and accounts handed over to you.',
+      'Custom software development for small and mid-size businesses: internal tools, portals, web apps and websites, with code and accounts handed over to you.',
     heroTitle: 'Software built to fit, not squeezed to fit.',
     heroLead:
       'Sometimes nothing off the shelf matches how your business works. I design and build the tool that does, the way I’d want to inherit it: tested, documented and easy for the next developer to pick up. Everything is handed over when it’s done.',
@@ -574,7 +574,7 @@ export const services: Service[] = [
     price: 'Quoted before work starts',
     priceNote: `Tell me what’s wrong, and I’ll tell you what it will cost before I start. Small jobs are billed at a base charge, and larger ones are quoted first. ${TAX}`,
     metaDescription:
-      'Tech help for small offices and households in Spokane, WA: email and domain problems, website moves, computer setup, backups and custom PC builds. On-site or remote.',
+      'Tech help for small offices and homes in Spokane, WA: email and domain problems, website moves, computer setup, backups and PC builds. On-site or remote.',
     heroTitle: 'Everyday tech problems, sorted out.',
     heroLead:
       'Email that stopped working, a domain nobody can log in to, a new computer that needs setting up. I fix everyday tech problems for small offices and households around Spokane, on-site or remotely, and explain what I did in plain language.',

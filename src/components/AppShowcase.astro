@@ -1,0 +1,57 @@
+---
+// Showcase of an app Oakheart built and runs: real screenshots in a laptop and a phone frame, linking to the app.
+// The laptop shows a real result (an evaluation of the owner's own trlhomesolutions.com); the phone shows the start
+// screen. Both are fixed images in public/images/showcase. Re-capture them if the tool's pages change.
+import Button from './Button.astro';
+---
+
+<section class="bg-white">
+  <div class="wrap section grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">Built by Oakheart</p>
+      <h2 class="mt-3 text-4xl [text-wrap:balance] md:text-5xl">Try something I built.</h2>
+      <p class="prose-measure mt-5 text-lg text-muted">
+        The Free Website Evaluation checks any business website in about 30 seconds and explains the results in plain
+        English. I designed it, built it and run it.
+      </p>
+      <div class="mt-8">
+        <Button href="/website-evaluation/">Try it free</Button>
+      </div>
+    </div>
+
+    <a
+      href="/website-evaluation/"
+      class="group relative block pr-[14%] pb-[7%]"
+      aria-label="Open the Free Website Evaluation at oakhearttech.com/website-evaluation"
+    >
+      <!-- Laptop -->
+      <div class="overflow-hidden rounded-xl border border-line bg-[#0b1324] shadow-[0_30px_60px_-30px_rgb(14_26_51/0.55)] transition-shadow group-hover:shadow-[0_34px_70px_-28px_rgb(14_26_51/0.7)]">
+        <div class="flex items-center gap-2 border-b border-white/10 bg-[#141d33] px-4 py-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-white/25"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-white/25"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-white/25"></span>
+          <span class="ml-3 truncate rounded-md bg-white/10 px-3 py-1 text-xs text-paper/80">oakhearttech.com/website-evaluation</span>
+        </div>
+        <img
+          src="/images/showcase/website-evaluation-desktop.webp"
+          alt="A Free Website Evaluation result on a laptop: an overall grade of A, 92 out of 100, with separate grades for Google, speed, email, security and mobile"
+          width="1280"
+          height="693"
+          class="block w-full"
+          loading="lazy"
+        />
+      </div>
+      <!-- Phone -->
+      <div class="absolute right-0 bottom-0 w-[25%] overflow-hidden rounded-[1.4rem] border-[5px] border-ink bg-ink shadow-[0_24px_40px_-18px_rgb(14_26_51/0.7)] sm:rounded-[1.8rem] sm:border-[7px]">
+        <img
+          src="/images/showcase/website-evaluation-phone.webp"
+          alt="The evaluation's start screen on a phone, with a box to enter a web address"
+          width="780"
+          height="1560"
+          class="block w-full"
+          loading="lazy"
+        />
+      </div>
+    </a>
+  </div>
+</section>

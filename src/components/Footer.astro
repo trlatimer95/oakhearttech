@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
           site.phone && (
             <span>
               {' · '}
-              <a class="underline decoration-brass underline-offset-4 hover:text-white" href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>
+              <a class="underline decoration-brass underline-offset-4 hover:text-white" href={`tel:+1${site.phone.replace(/\D/g, '')}`}>
                 {site.phone}
               </a>
             </span>

@@ -142,4 +142,11 @@ const isActive = (href: string) => path.startsWith(href);
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !btn || !menu || menu.classList.contains('hidden')) return;
+    menu.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open menu');
+    btn.focus();
+  });
 </script>

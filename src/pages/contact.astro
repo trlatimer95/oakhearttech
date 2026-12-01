@@ -22,7 +22,7 @@ import { site } from '../data/site';
             or call or text{' '}
             <a
               class="font-semibold text-brass underline underline-offset-4"
-              href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}
+              href={`tel:+1${site.phone.replace(/\D/g, '')}`}
             >
               {site.phone}
             </a>

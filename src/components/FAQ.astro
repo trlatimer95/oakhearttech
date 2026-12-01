@@ -4,7 +4,20 @@ interface Props {
   items: { q: string; a: string }[];
 }
 const { items } = Astro.props;
+// The same questions as structured data, so search and answer engines can quote them. Plain text only.
+const plain = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\[|\]/g, '').trim();
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: plain(i.q),
+    acceptedAnswer: { '@type': 'Answer', text: plain(i.a) },
+  })),
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
 <div class="divide-y divide-line rounded-xl border border-line bg-white">
   {

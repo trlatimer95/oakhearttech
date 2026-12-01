@@ -13,7 +13,7 @@ const turnstileKey = import.meta.env.MODE === 'development' ? TEST_KEY : site.tu
 
 <BaseLayout
   title="Free Website Evaluation"
-  description="Check your small business website in about 30 seconds: speed on a phone, Google visibility, email deliverability, security and mobile usability, explained in plain English."
+  description="Check your business website in about 30 seconds: phone speed, Google visibility, email delivery, security and mobile usability, in plain English."
   noindex
 >
   <PageHero>
@@ -130,7 +130,7 @@ const turnstileKey = import.meta.env.MODE === 'development' ? TEST_KEY : site.tu
           Book a walkthrough
         </a>
         <p class="mt-4 text-sm text-muted">
-          Or call or text <a class="font-semibold text-royal underline" href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>, or email{' '}
+          Or call or text <a class="font-semibold text-royal underline" href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>, or email{' '}
           <a class="font-semibold text-royal underline" href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>

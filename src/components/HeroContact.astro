@@ -18,7 +18,8 @@ const plain = 'font-semibold text-paper hover:text-white';
   {
     site.phone ? (
       <>
-        <a class={plain} href={`tel:${phoneDigits}`}>Call</a> or <a class={plain} href={`sms:${phoneDigits}`}>text</a>{' '}
+        <a class={plain} href={`tel:${phoneDigits}`} aria-label={`Call ${site.phone}`}>Call</a> or{' '}
+        <a class={plain} href={`sms:${phoneDigits}`} aria-label={`Text ${site.phone}`}>text</a>{' '}
         <a class:list={[link, 'whitespace-nowrap']} href={`tel:${phoneDigits}`}>{site.phone}</a>, or{' '}
         <a class={link} href={bookingHref} target={bookingIsExternal ? '_blank' : undefined} rel={bookingIsExternal ? 'noopener noreferrer' : undefined}>book a free call</a>.
       </>

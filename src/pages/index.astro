@@ -8,6 +8,7 @@ import FAQ from '../components/FAQ.astro';
 import CheckupBoard from '../components/CheckupBoard.astro';
 import Photo from '../components/Photo.astro';
 import RescueBeforeAfter from '../components/RescueBeforeAfter.astro';
+import AppShowcase from '../components/AppShowcase.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { testimonials } from '../data/testimonials';
 import { site, bookingHref, bookingIsExternal } from '../data/site';
@@ -19,12 +20,12 @@ const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.
 
 // Each pain leads to the service that fixes it.
 const pains = [
-  { icon: 'lifebuoy', text: 'The system your business runs on crashes, runs slowly or loses data, and nobody knows why', href: '/services/software-rescue/', cta: 'See how a rescue works' },
-  { icon: 'lifebuoy', text: 'The developer who built it left, and the project stalled or nobody understands the code', href: '/services/software-rescue/', cta: 'See how a rescue works' },
-  { icon: 'lifebuoy', text: 'An app built quickly with AI that isn’t ready for real customers', href: '/services/software-rescue/', cta: 'See how a rescue works' },
-  { icon: 'code', text: 'A problem no off-the-shelf tool solves', href: '/services/custom-software/', cta: 'See how I build' },
-  { icon: 'code', text: 'A spreadsheet that has quietly become critical to the business', href: '/services/custom-software/', cta: 'See how I build' },
-  { icon: 'copy', text: 'The same data typed into several systems', href: '/services/automation-integrations/', cta: 'See how I fix this' },
+  { icon: 'lifebuoy', text: 'It crashes, runs slowly or loses data, and nobody knows why', href: '/services/software-rescue/', cta: 'See how a rescue works' },
+  { icon: 'lifebuoy', text: 'The developer who built it is gone', href: '/services/software-rescue/', cta: 'See how a rescue works' },
+  { icon: 'lifebuoy', text: 'An app built fast with AI isn’t ready for real customers', href: '/services/software-rescue/', cta: 'See how a rescue works' },
+  { icon: 'code', text: 'No off-the-shelf tool does the job', href: '/services/custom-software/', cta: 'See how I build' },
+  { icon: 'code', text: 'A spreadsheet has quietly become critical', href: '/services/custom-software/', cta: 'See how I build' },
+  { icon: 'copy', text: 'The same data gets typed into several systems', href: '/services/automation-integrations/', cta: 'See how I fix this' },
 ];
 
 // Figures come from the case studies. Keep them identical to what those pages say.
@@ -36,9 +37,9 @@ const proof = [
 
 // The three beats of a Software Rescue assessment, under the board.
 const checkupSteps = [
-  { t: 'Get it running', d: 'I get access to the code, hosting and accounts, run the software, and reproduce the problems you’re seeing.' },
-  { t: 'Find the root causes', d: 'Each problem is traced to its cause, not its symptom, and marked with what it’s costing you.' },
-  { t: 'Get the ranked fix list', d: 'A written report on what works, what’s risky, and what to fix first, with the effort for each. It’s yours to keep, whether or not you hire me.' },
+  { t: 'Get it running', d: 'I get access, run the software and reproduce the problems you’re seeing.' },
+  { t: 'Find the root causes', d: 'Each problem is traced to its cause, not its symptom.' },
+  { t: 'Get the ranked fix list', d: 'A written report on what to fix first and the effort for each. It’s yours to keep, whether or not you hire me.' },
 ];
 
 const why = [
@@ -100,7 +101,7 @@ const faqs = [
         <div>
           <p class="eyebrow [text-wrap:balance]">Software rescue and custom development</p>
           <h1 class="mt-4 max-w-4xl text-[2.125rem] leading-[1.08] text-white sm:text-5xl md:text-6xl lg:text-[2.6rem] xl:text-[3.25rem]">
-            <span class="block">Fix what’s failing.</span>
+            <span class="block">Fix what’s failing.</span>{' '}
             <em class="block font-normal text-brass not-italic">Build what’s missing.</em>
           </h1>
           <p class="prose-measure mt-6 text-xl text-[#b8c1d4]">
@@ -116,9 +117,9 @@ const faqs = [
             site.phone && (
               <p class="mt-5 text-sm text-[#97a2b9]">
                 Or{' '}
-                <a class="font-semibold text-[#d7deeb] hover:text-white" href={`tel:${phoneDigits}`}>call</a>
+                <a class="font-semibold text-[#d7deeb] hover:text-white" href={`tel:${phoneDigits}`} aria-label={`Call ${site.phone}`}>call</a>
                 {' '}or{' '}
-                <a class="font-semibold text-[#d7deeb] hover:text-white" href={`sms:${phoneDigits}`}>text</a>
+                <a class="font-semibold text-[#d7deeb] hover:text-white" href={`sms:${phoneDigits}`} aria-label={`Text ${site.phone}`}>text</a>
                 {' '}
                 <a class="font-semibold whitespace-nowrap text-[#d7deeb] underline decoration-brass underline-offset-4 hover:text-white" href={`tel:${phoneDigits}`}>{site.phone}</a>
               </p>
@@ -156,8 +157,8 @@ const faqs = [
   <section class="bg-white">
     <div class="wrap section">
       <p class="eyebrow">What's broken?</p>
-      <h2 class="mt-3 max-w-2xl text-3xl md:text-4xl">Software I'm called in to fix, and what I build when nothing fits.</h2>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 class="mt-3 max-w-3xl text-4xl [text-wrap:balance] md:text-5xl">Which of these sounds familiar?</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           pains.map((p) => (
             <li class="reveal">
@@ -169,7 +170,7 @@ const faqs = [
                   <Icon name={p.icon} />
                 </span>
                 <span>
-                  <span class="block font-medium text-ink">{p.text}</span>
+                  <span class="block text-lg font-medium text-ink">{p.text}</span>
                   <span class="mt-2 flex items-center gap-1 text-sm font-semibold text-royal group-hover:gap-2">
                     {p.cta} <Icon name="arrow" class="h-4 w-4" />
                   </span>
@@ -179,18 +180,11 @@ const faqs = [
           ))
         }
       </ul>
-      <p class="mt-8 text-muted">
-        Website not bringing in calls?{' '}
-        <a href="/website-evaluation/" class="font-semibold text-royal underline underline-offset-4">Get a free website evaluation</a>
-      </p>
-      <p class="mt-2 text-muted">
-        Email not working, or a new computer to set up?{' '}
-        <a href="/services/tech-help/" class="font-semibold text-royal underline underline-offset-4">I do everyday tech help too</a>
-      </p>
-      <p class="mt-2">
-        <a href="/services/" class="inline-flex min-h-11 items-center font-semibold text-royal underline underline-offset-4"
-          >See all services</a
-        >
+      <p class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-1 text-muted">
+        <span>Something else?</span>
+        <a href="/website-evaluation/" class="inline-flex min-h-11 items-center font-semibold text-royal underline underline-offset-4">Free website evaluation</a>
+        <a href="/services/tech-help/" class="inline-flex min-h-11 items-center font-semibold text-royal underline underline-offset-4">Everyday tech help</a>
+        <a href="/services/" class="inline-flex min-h-11 items-center font-semibold text-royal underline underline-offset-4">All services</a>
       </p>
     </div>
   </section>
@@ -201,8 +195,8 @@ const faqs = [
       <section>
         <div class="wrap section">
           <p class="eyebrow">What customers say</p>
-          <h2 class="mt-3 max-w-4xl text-3xl [text-wrap:balance] md:text-4xl">“He didn’t stop until everything worked.”</h2>
-          <div class="reveal mt-8 max-w-4xl">
+          <h2 class="mt-3 max-w-5xl text-3xl [text-wrap:balance] md:text-4xl xl:text-5xl">“He didn’t stop until everything worked.”</h2>
+          <div class="reveal mt-10 max-w-4xl">
             <Testimonial t={testimonials[0]} />
           </div>
         </div>
@@ -219,8 +213,8 @@ const faqs = [
         <span class="mark" data-draw>starts.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 8, 140 26, 200 14 S 280 10, 296 18"></path></svg></span>
       </h2>
       <p class="mt-4 max-w-[38em] text-lg leading-relaxed text-[#aab6cc]">
-        Before I change anything, I get the software running and trace how it really works. I map it like this, mark
-        what's breaking in red, and write up the fixes worth making first in green.
+        Before I change anything, I map how the software really works: what's breaking in red, the fixes worth making
+        first in green.
       </p>
       <div class="mt-9">
         <CheckupBoard variant="rescue" />
@@ -254,7 +248,7 @@ const faqs = [
       <div class="mt-14 flex flex-col items-start gap-5 rounded-2xl border border-[#2c3a5e] bg-[#0b1324]/70 px-6 py-6 md:px-7">
         <div>
           <p class="font-serif text-2xl font-semibold text-white">It starts with a free 30-minute call.</p>
-          <p class="mt-1 text-[0.95rem] text-[#aab6cc]">Tell me what the software does and where it's failing. If an assessment like this is the right next step, I'll say so and quote it as a fixed price before any work starts.</p>
+          <p class="mt-1 text-[0.95rem] text-[#aab6cc]">Tell me where the software is failing. If an assessment is the right next step, I'll quote it as a fixed price before any work starts.</p>
         </div>
         <div class="flex flex-wrap gap-3">
           <Button href={bookingHref} external={bookingIsExternal} variant="brass">Book a free 30-minute call</Button>
@@ -272,14 +266,16 @@ const faqs = [
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p class="eyebrow">Featured work</p>
-              <h2 class="mt-3 text-3xl md:text-4xl">Problem, fix, result.</h2>
+              <h2 class="mt-3 text-4xl md:text-5xl">Problem, fix, result.</h2>
             </div>
             <a href="/work/" class="inline-flex min-h-11 items-center font-semibold text-royal underline underline-offset-4">All work</a>
           </div>
-          <div class="mt-10">
-            <p class="font-semibold text-ink">
-              One example: inherited machine-control software with 300+ open defects, every one fixed.
-              <a href="/work/industrial-software-rescue/" class="ml-1 text-royal underline underline-offset-4">Read the story</a>
+          <div class="mt-12">
+            <p class="max-w-3xl font-serif text-2xl font-semibold text-ink md:text-3xl">
+              300+ open defects in inherited software. Every one fixed.
+            </p>
+            <p class="mt-3">
+              <a href="/work/industrial-software-rescue/" class="font-semibold text-royal underline underline-offset-4">Read the story</a>
             </p>
             <RescueBeforeAfter />
           </div>
@@ -289,7 +285,9 @@ const faqs = [
                 {w.data.draft && <span class="ph text-xs font-semibold">DRAFT PLACEHOLDER</span>}
                 <p class="eyebrow mt-3">{originShort[w.data.origin]} · {w.data.service}</p>
                 <h3 class="mt-2 text-xl">{w.data.title}</h3>
-                <p class="mt-2 text-muted">{w.data.summary}</p>
+                <p class="mt-4 flex items-center gap-1 text-sm font-semibold text-royal">
+                  Read the story <Icon name="arrow" class="h-4 w-4" />
+                </p>
               </a>
             ))}
           </div>
@@ -298,8 +296,11 @@ const faqs = [
     )
   }
 
+  <!-- 4b. An app of my own, to try -->
+  <AppShowcase />
+
   <!-- 5. Founder and trust -->
-  <section class="bg-white">
+  <section>
     <div class="wrap section grid gap-10 md:grid-cols-[auto_1fr] md:gap-14">
       <figure class="mx-auto w-full max-w-[14rem] md:mx-0">
         <Photo
@@ -315,13 +316,14 @@ const faqs = [
       </figure>
       <div>
         <p class="eyebrow">Who you'd work with</p>
-        <h2 class="mt-3 max-w-2xl text-3xl md:text-4xl">Software engineer. Small business owner.</h2>
-        <div class="prose-measure mt-4 space-y-3 text-lg text-muted">
-          <p>I'm Tyler, a software engineer with more than eight years of experience building, fixing and improving software.</p>
-          <p>I also own a contracting company, so I've felt firsthand how much time a business loses to clumsy tools and manual work.</p>
-          <p>Oakheart brings those two sides together: engineering skill, and an owner's sense of what actually matters.</p>
+        <h2 class="mt-3 max-w-3xl text-4xl [text-wrap:balance] md:text-5xl">Software engineer. Small business owner.</h2>
+        <div class="prose-measure mt-5 text-lg text-muted">
+          <p>
+            I'm Tyler. I've spent more than eight years building software and fixing what other people built. I also own
+            a contracting company, so I know what it costs when the tools a business depends on don't work.
+          </p>
         </div>
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
           {
             why.map((w) => (
               <div class="reveal border-t-2 border-oak pt-5">
@@ -358,7 +360,7 @@ const faqs = [
   <section>
     <div class="wrap section">
       <p class="eyebrow">FAQ</p>
-      <h2 class="mt-3 text-3xl md:text-4xl">Common questions</h2>
+      <h2 class="mt-3 text-4xl md:text-5xl">Common questions</h2>
       <div class="mt-8 max-w-4xl">
         <FAQ items={faqs} />
       </div>

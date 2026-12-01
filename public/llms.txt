@@ -1,27 +1,35 @@
 # Oakheart Technologies
 
-> Careful engineering. Efficient processes. Problems solved at the source.
+> Software rescue. Custom development. Problems solved at the source.
 
-Oakheart Technologies is a software consultancy in Spokane, Washington, serving small and mid-size businesses locally and remotely. It fixes failing software, replaces manual processes with automation, reviews software and cloud costs, and builds custom software and interactive VR training. Engagements start with a free 30-minute call. It also offers everyday tech help for small offices and households around Spokane.
+Oakheart Technologies is a software consultancy in Spokane, Washington, run by software engineer Tyler Latimer and serving small and mid-size businesses locally and remotely across the United States. Its main work is software rescue: taking over software someone else built (broken, unreliable, stalled, abandoned by its developer, or built quickly with AI), finding the root causes and making it reliable. It also builds custom software when no off-the-shelf tool fits. The strongest experience is in C# and .NET. Engagements start with a free 30-minute call; a rescue then begins with a fixed-price assessment that produces a written, ranked list of fixes. Clients own the code, accounts and documentation.
 
-## Services
-- [Workflow Checkup](https://oakhearttech.com/services/workflow-checkup/): a common next step after the free call: a written review with the focus you choose (a workflow, software costs, where AI fits, or reporting), ending in a written, ranked action plan
-- [Software Rescue](https://oakhearttech.com/services/software-rescue/): assessing and repairing stalled, broken or AI-built software and websites
+## Main services
+- [Software Rescue](https://oakhearttech.com/services/software-rescue/): taking over, assessing and repairing broken, stalled, abandoned or AI-built software, starting with a fixed-price assessment and a ranked fix list
+- [Custom Software Development](https://oakhearttech.com/services/custom-software/): internal tools, portals, web applications and websites, built to fit and handed over with code and accounts
+
+## Other services
 - [Automation and Integrations](https://oakhearttech.com/services/automation-integrations/): connecting existing tools so data isn't re-typed
-- [Software and Subscription Cost Review](https://oakhearttech.com/services/software-cost-review/): finding overlapping, unused and oversized subscriptions
-- [Practical AI Implementation](https://oakhearttech.com/services/ai-implementation/): finding where AI helps, then building checked workflows for lead intake, follow-up and customer updates, with plain scripts where exact results matter
+- [Practical AI Implementation](https://oakhearttech.com/services/ai-implementation/): finding where AI helps, then building checked workflows, with plain scripts where exact results matter
 - [Dashboards and Reporting](https://oakhearttech.com/services/dashboards-reporting/): the numbers a business needs, pulled from accounting, CRM and job tracking onto one screen that stays current
-- [Custom Software and Websites](https://oakhearttech.com/services/custom-software/)
+- [Software and Subscription Cost Review](https://oakhearttech.com/services/software-cost-review/): finding overlapping, unused and oversized subscriptions and cloud resources
+- [Workflow Checkup](https://oakhearttech.com/services/workflow-checkup/): a written review of a workflow, software costs, AI fit or reporting, ending in a ranked action plan
 - [Tech Help](https://oakhearttech.com/services/tech-help/): email and domain problems, website moves, computer setup, backups and custom PC builds, on-site around Spokane or remote
-- [Interactive and VR Training](https://oakhearttech.com/services/interactive-vr/)
+- [Interactive and VR Training](https://oakhearttech.com/services/interactive-vr/): training simulations and VR, built in Unity
+
+## Free tool
+- [Free Website Evaluation](https://oakhearttech.com/website-evaluation/): checks a business website in about 30 seconds for phone speed, Google visibility, email delivery, security and mobile usability, and explains the results in plain English
 
 ## Work and background
-- [Case studies](https://oakhearttech.com/work/): anonymized examples of past results
+- [Case studies](https://oakhearttech.com/work/): anonymized examples of past results, each written as problem, fix and result
+- [Software rescue case study](https://oakhearttech.com/work/industrial-software-rescue/): inherited machine-control software with more than 300 open defects, all eventually fixed
 - [About](https://oakhearttech.com/about/): the founder, Tyler Latimer, and his background
+- [Games and VR](https://oakhearttech.com/interactive/): interactive and VR projects
 
 ## Contact
 - [Contact and booking](https://oakhearttech.com/contact/): book a free 30-minute call or send a message
 - Email: tyler@oakhearttech.com
+- Phone or text: (509) 590-2944
 
 ## Policies
 - [Privacy Policy](https://oakhearttech.com/privacy/)
