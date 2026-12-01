@@ -130,7 +130,8 @@ const turnstileKey = import.meta.env.MODE === 'development' ? TEST_KEY : site.tu
           Book a walkthrough
         </a>
         <p class="mt-4 text-sm text-muted">
-          Or call or text <a class="font-semibold text-royal underline" href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>.
+          Or call or text <a class="font-semibold text-royal underline" href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>, or email{' '}
+          <a class="font-semibold text-royal underline" href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>
     </div>

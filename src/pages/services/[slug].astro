@@ -237,7 +237,7 @@ const quotes = testimonials.filter((t) => t.services.includes(service.slug));
       {
         service.board && (
           <div class="mt-9">
-            <CheckupBoard />
+            <CheckupBoard variant={service.board} />
           </div>
         )
       }

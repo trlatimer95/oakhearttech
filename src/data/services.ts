@@ -37,8 +37,8 @@ export interface Service {
   figures?: Figure[];
   // Optional photo beside the hero text.
   heroImage?: Figure;
-  // Show the hand-drawn Checkup board in the "how it works" band.
-  board?: boolean;
+  // Show a hand-drawn board in the "how it works" band: the Workflow Checkup one or the rescue assessment.
+  board?: 'checkup' | 'rescue';
   // Show the animated intake console, after the "what you get" section.
   intakeDemo?: boolean;
   // Live sites to link beneath the "what you get" list.
@@ -56,7 +56,7 @@ export const services: Service[] = [
     title: 'Workflow Checkup',
     seoTitle: 'Workflow Checkup: Find What to Fix',
     icon: 'clipboard',
-    board: true,
+    board: 'checkup',
     summary: 'During the working session, we evaluate the focus you choose. You then get a written report with the suggested fixes, ranked by priority, with cost and time saved for each.',
     price: 'Quoted on a free call',
     priceNote: `We agree the focus and a fixed price on a free call, before any work starts. The fee is credited toward any project that follows. ${TAX}`,
@@ -368,28 +368,31 @@ export const services: Service[] = [
   },
   {
     slug: 'custom-software',
-    title: 'Custom Software & Websites',
-    seoTitle: 'Custom Software & Websites',
+    title: 'Custom Software Development',
+    seoTitle: 'Custom Software Development',
     icon: 'code',
-    summary: 'When off-the-shelf doesn’t fit: purpose-built tools and websites that do their job and are yours to keep.',
+    badge: 'Core service',
+    summary: 'When off-the-shelf doesn’t fit: internal tools, customer portals, web applications and websites, built to last and yours to keep.',
     price: 'Quoted after discovery',
-    priceNote: `Quoted as a fixed price once the scope is clear, usually after a Workflow Checkup. Cost scales with size: a small tool costs a fraction of a full platform build. ${TAX}`,
+    priceNote: `Quoted as a fixed price once the scope is clear, after a short paid discovery for anything large. Cost scales with size: a small tool costs a fraction of a full platform build. ${TAX}`,
     metaDescription:
-      'Custom software and websites for small and mid-size businesses, built to fit how you work, with code and accounts handed over to you.',
+      'Custom software development for small and mid-size businesses: internal tools, portals, web applications and websites, with code and accounts handed over to you.',
     heroTitle: 'Software built to fit, not squeezed to fit.',
     heroLead:
-      'Sometimes nothing off the shelf matches how your business works. I design and build the tool, or the website, that does, and I hand over everything when it’s done.',
+      'Sometimes nothing off the shelf matches how your business works. I design and build the tool that does, the way I’d want to inherit it: tested, documented and easy for the next developer to pick up. Everything is handed over when it’s done.',
     signsTitle: 'A good fit if',
     signs: [
       'You have been bending your process around software that doesn’t quite fit.',
-      'Your website doesn’t bring in work, or is hard for you to update.',
       'You have a spreadsheet that has quietly become critical to the business.',
-      'You need an internal tool, a customer portal, or a simple booking or quoting flow.',
+      'You need an internal tool, a customer portal, or a booking or quoting flow.',
+      'A rescue showed that rebuilding part of a system is cheaper than fixing it.',
+      'Your website doesn’t bring in work, or is hard for you to update.',
     ],
     includesTitle: 'What’s included',
     includes: [
       'A written scope with a fixed price wherever possible',
       'Design, build and testing in short stages you can review',
+      'Software built on mainstream tools, mostly C#, .NET and SQL Server, with Python or JavaScript where they fit better',
       'Code, accounts and documentation handed over to you',
       'No lock-in: another developer can pick it up',
     ],
@@ -415,29 +418,34 @@ export const services: Service[] = [
   {
     slug: 'software-rescue',
     title: 'Software Rescue',
-    seoTitle: 'Software Rescue for Stalled Projects',
+    seoTitle: 'Software Rescue: Fix or Take Over',
     icon: 'lifebuoy',
-    summary: 'Old software that keeps breaking, a stalled project, or an AI-built app that isn’t ready for production: assessed honestly, then fixed or replaced.',
+    board: 'rescue',
+    badge: 'Core service',
+    summary: 'Software someone else built that keeps breaking, a stalled project, or an AI-built app that isn’t ready for production: taken over, diagnosed, then fixed in order of what’s costing you most.',
     price: 'Assessment quoted per project',
     priceNote: `The assessment is a fixed-price first step, quoted after a short look at the code because a small web app and a large platform are very different jobs. It’s credited toward the fix. Fixes are quoted after, as a fixed price or hourly. ${TAX}`,
     metaDescription:
-      'Software rescue: an honest assessment of stalled, abandoned or AI-generated code, then a plan to finish it or replace it.',
-    heroTitle: 'Your software project stalled. Let’s find out why.',
+      'Software rescue: I take over broken, stalled or AI-generated software, find the root causes, and fix it or tell you plainly when to rebuild.',
+    heroTitle: 'Software someone else built, made reliable again.',
     heroLead:
-      'No blame, no sales pitch. I review what exists, tell you plainly what’s salvageable, and give you options with real costs. That includes websites that are slow, down or falling apart.',
+      'A system that keeps breaking, a project that stalled, a developer who left, or an AI-built app that isn’t ready for real customers. I take over what exists, find the root causes, and fix it in order of what’s costing you most. No blame, no sales pitch, and if rebuilding is cheaper, I’ll say so.',
     signsTitle: 'Recognize any of these?',
     signs: [
-      'Deadlines keep slipping, and nobody can say when it will be done.',
+      'The system your business runs on crashes, runs slowly or loses data, and nobody knows why.',
       'The developer disappeared, or stopped answering.',
       'Nobody on your side understands the code.',
+      'Deadlines keep slipping, and nobody can say when it will be done.',
       'Someone used AI to generate the code, and it breaks whenever you change anything.',
       'You have paid a lot and have little that works.',
       'Your website is slow, down, or full of broken links, or its contact form doesn’t deliver.',
     ],
     includesTitle: 'What an assessment covers',
     includes: [
+      'Getting the software running and reproducing the problems you’re seeing',
       'Review of the code, hosting, accounts and documentation',
       'A plain-language report on what works, what doesn’t, and what’s risky',
+      'A ranked fix list, with the root cause and the effort for each item',
       'Options with estimated costs: finish it, fix parts, or rebuild',
       'A recommendation, including when rebuilding is cheaper',
     ],
@@ -457,10 +465,22 @@ export const services: Service[] = [
       { title: 'Diagnose', text: 'What works, what’s broken, and what’s risky.' },
       { title: 'Options', text: 'Two or three paths with honest cost and time estimates.' },
       { title: 'Stabilize', text: 'Secure accounts, fix critical issues, stop the bleeding.' },
-      { title: 'Continue', text: 'Finish the work, or hand a clean plan to whoever should.' },
+      { title: 'Fix and hand over', text: 'Work through the list in priority order, with a note and a test for each fix, then documentation so you’re never dependent on me.' },
     ],
     stance: 'Honesty over optimism: if it’s cheaper to rebuild, I’ll tell you.',
     faqs: [
+      {
+        q: 'What kinds of software do you take on?',
+        a: 'Most often C# and .NET systems: desktop applications, web applications and APIs, with SQL Server and Azure behind them. I also work in Python and JavaScript, which is where many AI-built apps live. If yours is one I shouldn’t take on, I’ll say so on the first call.',
+      },
+      {
+        q: 'Can you fix it while we’re still using it?',
+        a: 'Usually. The first job is to make changes safe: a copy to work on, backups, and a way to roll back. Fixes then go out in small pieces you can check.',
+      },
+      {
+        q: 'Is this an emergency service?',
+        a: 'No. I reply the same business day and plan the work with you, but I don’t offer round-the-clock cover.',
+      },
       {
         q: 'What if my last developer disappeared?',
         a: 'The first step is making sure you have access to your code, hosting and accounts. Then we look at what’s there.',
@@ -660,14 +680,14 @@ export const services: Service[] = [
 
 // Display order everywhere (footer, services page). Matches the "What's broken" cards on the home page.
 const displayOrder = [
-  'automation-integrations',
   'software-rescue',
+  'custom-software',
+  'automation-integrations',
   'ai-implementation',
   'dashboards-reporting',
   'software-cost-review',
-  'custom-software',
-  'tech-help',
   'workflow-checkup',
+  'tech-help',
   'interactive-vr',
 ];
 services.sort((a, b) => displayOrder.indexOf(a.slug) - displayOrder.indexOf(b.slug));

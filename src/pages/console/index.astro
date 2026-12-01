@@ -1,18 +1,20 @@
 ---
-// Animated, made-up example of one job from request to paid, with a problem caught and fixed along the way.
+// Animated, made-up example of a software rescue: an inherited order system is taken over, the cause of its
+// lost orders is found and fixed, and the weekly failure count drops to zero.
 // Shown inside a frame on the home page; not a real product. Standalone page (no site header or footer), kept out
 // of search results and the sitemap. Landscape frames get a 960x540 stage; portrait frames (phones) a 480x600 one.
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/inter';
 
+// "c" picks the tag colour: script (blue), ai (gold) or person (green).
 const steps = [
-  { nm: 'Request received', ds: 'Customer and job created, no retyping', lane: 'Script' },
-  { nm: 'Estimate sent to QuickBooks', ds: 'Draft estimate E-2187', lane: 'Script' },
-  { nm: 'Quote drafted', ds: 'From site-visit notes, you approve it', lane: 'AI' },
-  { nm: 'Quote signed online', ds: 'Crew booked for Thursday', lane: 'Script' },
-  { nm: 'Job marked complete', ds: 'From the crew’s phone', lane: 'Person' },
-  { nm: 'Invoice sent', ds: 'Same day, $1,860', lane: 'Script' },
-  { nm: 'Paid and closed', ds: 'Matched in QuickBooks', lane: 'Script' },
+  { nm: 'Access secured', ds: 'Code, hosting and accounts in your name', lane: 'Assess', c: 'script' },
+  { nm: 'Running on a safe copy', ds: 'The problems reproduced, not guessed at', lane: 'Assess', c: 'script' },
+  { nm: 'Root causes ranked', ds: '11 issues, in order of what they cost you', lane: 'Assess', c: 'script' },
+  { nm: 'Backups switched on', ds: 'Restore tested the same day', lane: 'Stabilize', c: 'ai' },
+  { nm: 'Lost orders fixed', ds: 'Fix 1 of 11, with a test to keep it fixed', lane: 'Fix', c: 'person' },
+  { nm: 'Nightly sync fixed', ds: 'It alerts you if it ever fails again', lane: 'Fix', c: 'person' },
+  { nm: 'Handed over', ds: 'Documented, and yours to keep', lane: 'Hand over', c: 'script' },
 ];
 ---
 
@@ -21,26 +23,26 @@ const steps = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Job tracker · Sample Co. (example)</title>
+    <title>Software rescue · Sample Co. (example)</title>
     <meta name="robots" content="noindex" />
   </head>
   <body>
     <div class="stage" id="stage">
       <div class="top">
         <img src="/images/icon-light.webp" alt="" width="72" height="80" />
-        <span class="t">Job tracker</span><span class="ws">Sample Co. · example</span>
+        <span class="t">Software rescue</span><span class="ws">Sample Co. · example</span>
         <div class="right">
-          <div class="status" id="status"><span class="dot"></span><span id="statusTx">All in sync</span></div>
-          <span class="clock" id="clock">Mon 10:41 AM</span>
+          <div class="status" id="status"><span class="dot"></span><span id="statusTx">Unstable</span></div>
+          <span class="clock" id="clock">Day 1</span>
         </div>
       </div>
 
       <div class="cols">
         <div class="pn job">
           <div class="who">
-            <div class="mav">DW</div>
-            <div><b>Dana Whitfield</b><span>Deck repair · Spokane Valley</span></div>
-            <span class="pill-stage" id="jobPill">New request</span>
+            <div class="mav">OS</div>
+            <div><b>Order system</b><span>Built in 2019 · original developer gone</span></div>
+            <span class="pill-stage" id="jobPill">Assessing</span>
           </div>
           <div class="steps">
             {
@@ -51,7 +53,7 @@ const steps = [
                     <div class="nm">{s.nm}</div>
                     <div class="ds">{s.ds}</div>
                   </div>
-                  <span class:list={['lane', `l-${s.lane.toLowerCase()}`]}>{s.lane}</span>
+                  <span class:list={['lane', `l-${s.c}`]}>{s.lane}</span>
                 </div>
               ))
             }
@@ -60,14 +62,15 @@ const steps = [
 
         <div class="side">
           <div class="pn issue" id="issue">
-            <div class="ih"><b>Estimate didn't reach QuickBooks</b><span class="pill" id="ipill">Watching</span></div>
-            <p class="ib">“Railing repair” isn't in the product list. This used to fail silently for days.</p>
-            <p class="fx"><b>Fixed.</b> You approved adding it, the estimate synced, and the check now runs on every job.</p>
+            <div class="ih"><b>Orders go missing when it's busy</b><span class="pill" id="ipill">Reported</span></div>
+            <p class="ib">It has happened for months, and nobody could say why.</p>
+            <p class="cz"><b>Cause found.</b> The order app times out under load and drops the order without logging it.</p>
+            <p class="fx"><b>Fixed.</b> Orders are queued and retried, a test covers it, and a failure now raises an alert.</p>
           </div>
           <div class="pn chart">
             <div class="ch">
-              <div><b>Days from job done to invoice</b><span>Weekly average · made-up numbers</span></div>
-              <strong id="kpi">6 days</strong>
+              <div><b>Orders lost each week</b><span>Weekly count · made-up numbers</span></div>
+              <strong id="kpi">14 a week</strong>
             </div>
             <div class="bars" id="bars"><div class="golive" id="golive"><span>Fixes went live</span></div></div>
           </div>
@@ -83,10 +86,10 @@ const steps = [
       const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
       const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-      const CLOCK = ['Mon 10:41 AM', 'Mon 10:42 AM', 'Tue 2:15 PM', 'Tue 6:02 PM', 'Thu 3:40 PM', 'Thu 3:41 PM', 'Fri 9:12 AM'];
-      const STAGE = ['New request', 'Estimating', 'Quoted', 'Scheduled', 'Complete', 'Invoiced', 'Paid'];
-      const BEFORE = [6.1, 5.4, 6.8, 4.9, 6.2, 5.6, 6.4, 5.9];
-      const AFTER = [6.1, 5.4, 6.8, 4.9, 1.2, 0.5, 0.3, 0.3];
+      const CLOCK = ['Day 1', 'Day 2', 'Day 4', 'Day 5', 'Week 2', 'Week 3', 'Week 4'];
+      const STAGE = ['Assessing', 'Assessing', 'Diagnosed', 'Stabilizing', 'Fixing', 'Fixing', 'Handed over'];
+      const BEFORE = [12, 15, 11, 16, 14, 13, 15, 14];
+      const AFTER = [12, 15, 11, 16, 2, 0, 0, 0];
       const bars = BEFORE.map(() => {
         const b = document.createElement('div');
         b.className = 'bar';
@@ -95,11 +98,11 @@ const steps = [
       });
       function setBars(after: boolean) {
         bars.forEach((b, i) => {
-          b.style.height = `${((after ? AFTER : BEFORE)[i] / 7.2) * 100}%`;
+          b.style.height = `${((after ? AFTER : BEFORE)[i] / 17) * 100}%`;
           b.classList.toggle('after', after && i >= 4);
         });
         $('#golive').classList.toggle('on', after);
-        $('#kpi').textContent = after ? '0.3 days' : '6 days';
+        $('#kpi').textContent = after ? '0 a week' : '14 a week';
         $('#kpi').classList.toggle('good', after);
       }
       function setStep(n: number, active: boolean) {
@@ -113,12 +116,10 @@ const steps = [
         $('#jobPill').classList.toggle('paid', n === 6 && !active);
       }
       function setIssue(state: 'idle' | 'error' | 'fixed') {
-        const bad = state === 'error';
         $('#issue').className = `pn issue ${state}`;
-        $('#ipill').textContent = { idle: 'Watching', error: 'Needs you', fixed: 'Fixed' }[state];
-        $('.step[data-i="1"]').classList.toggle('err', bad);
-        $('#status').classList.toggle('bad', bad);
-        $('#statusTx').textContent = bad ? '1 issue' : 'All in sync';
+        $('#ipill').textContent = { idle: 'Reported', error: 'Cause found', fixed: 'Fixed' }[state];
+        $('#status').classList.toggle('bad', state !== 'fixed');
+        $('#statusTx').textContent = state === 'fixed' ? 'Stable' : 'Unstable';
       }
       function reset() {
         setIssue('idle');
@@ -130,16 +131,17 @@ const steps = [
         reset();
         await sleep(1100);
         setStep(1, true);
-        await sleep(700);
+        await sleep(900);
         setIssue('error');
         await sleep(2600);
-        setIssue('fixed');
-        setStep(1, false);
-        await sleep(1400);
         for (let i = 2; i <= 6; i++) {
           setStep(i, true);
-          if (i === 5) setBars(true);
-          await sleep(i === 5 ? 1500 : 900);
+          if (i === 4) {
+            await sleep(1100);
+            setIssue('fixed');
+            setBars(true);
+          }
+          await sleep(i === 4 ? 2200 : 900);
         }
         setStep(6, false);
       }
@@ -216,8 +218,6 @@ const steps = [
       .step.done .ic { background: var(--pp); border-color: var(--pp); }
       .step.done .ic::after { content: ''; width: 9px; height: 5px; border-left: 2.5px solid #0b1529; border-bottom: 2.5px solid #0b1529; transform: rotate(-45deg) translate(1px, -1px); }
       .step.active .ic { border-color: var(--ai); border-top-color: transparent; animation: spin 0.9s linear infinite; }
-      .step.err { background: rgb(224 138 127 / 0.14); margin: 0 -8px; padding: 0 8px; border-radius: 8px; }
-      .step.err .ic { border-color: var(--red); background: var(--red); animation: none; }
       @keyframes spin { to { transform: rotate(360deg); } }
       .nm { font-size: 16px; font-weight: 600; }
       .ds { font-size: 14px; color: var(--mu); margin-top: 1px; }
@@ -234,11 +234,12 @@ const steps = [
       .pill { flex: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; color: var(--mu); background: rgb(255 255 255 / 0.07); }
       .issue.error .pill { color: #ffd9d2; background: rgb(224 138 127 / 0.3); }
       .issue.fixed .pill { color: #cdf2d8; background: rgb(127 207 152 / 0.25); }
-      .ib, .fx { font-size: 15px; line-height: 1.38; color: #d7deeb; margin-top: 8px; }
-      .fx { display: none; }
+      .ib, .cz, .fx { font-size: 15px; line-height: 1.38; color: #d7deeb; margin-top: 8px; }
+      .cz, .fx { display: none; }
+      .cz b { color: #f5b8ae; }
       .fx b { color: var(--pp); }
-      .issue.fixed .ib { display: none; }
-      .issue.fixed .fx { display: block; }
+      .issue.error .ib, .issue.fixed .ib { display: none; }
+      .issue.error .cz, .issue.fixed .fx { display: block; }
       .chart { display: flex; flex-direction: column; min-height: 0; }
       .ch { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
       .ch b { display: block; font-size: 15px; }
@@ -246,7 +247,7 @@ const steps = [
       .ch strong { font: 600 28px var(--serif); white-space: nowrap; color: var(--tx); transition: color 0.4s; }
       .ch strong.good { color: var(--pp); }
       .bars { position: relative; flex: 1; min-height: 0; margin-top: 8px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 9px; align-items: end; border-bottom: 1px solid rgb(255 255 255 / 0.18); }
-      .bar { border-radius: 4px 4px 0 0; background: #4a5b80; transition: height 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.5s; }
+      .bar { min-height: 2px; border-radius: 4px 4px 0 0; background: #4a5b80; transition: height 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.5s; }
       .bar.after { background: var(--pp); }
       .golive { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; border-left: 2px dashed var(--ai); opacity: 0; transition: opacity 0.4s; }
       .golive.on { opacity: 1; }
@@ -260,7 +261,7 @@ const steps = [
         .who { padding-bottom: 0; }
         .job { padding: 10px 14px; }
         .nm, .ds { font-size: 16px; }
-        .ib, .fx { font-size: 17px; }
+        .ib, .cz, .fx { font-size: 17px; }
         .ih b { font-size: 18px; }
         .ch b { font-size: 17px; }
         .ch span { font-size: 15px; }

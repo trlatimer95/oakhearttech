@@ -1,0 +1,29 @@
+---
+// One-line call prompt for page heroes that have no buttons of their own. Use inside <PageHero> (dark background).
+import { site, bookingHref, bookingIsExternal } from '../data/site';
+
+interface Props {
+  lead?: string;
+  class?: string;
+}
+const { lead = 'Have a project or a problem?', class: cls = 'mt-8' } = Astro.props;
+const phoneDigits = site.phone ? `+1${site.phone.replace(/\D/g, '')}` : '';
+const link = 'font-semibold text-paper underline decoration-brass underline-offset-4 hover:text-white';
+// Call and text stay tappable but carry no underline; the number and the booking link do.
+const plain = 'font-semibold text-paper hover:text-white';
+---
+
+<p class:list={['text-base text-[#b8c1d4]', cls]}>
+  <span class="font-semibold text-white">{lead}</span>{' '}
+  {
+    site.phone ? (
+      <>
+        <a class={plain} href={`tel:${phoneDigits}`}>Call</a> or <a class={plain} href={`sms:${phoneDigits}`}>text</a>{' '}
+        <a class:list={[link, 'whitespace-nowrap']} href={`tel:${phoneDigits}`}>{site.phone}</a>, or{' '}
+        <a class={link} href={bookingHref} target={bookingIsExternal ? '_blank' : undefined} rel={bookingIsExternal ? 'noopener noreferrer' : undefined}>book a free call</a>.
+      </>
+    ) : (
+      <a class={link} href={bookingHref} target={bookingIsExternal ? '_blank' : undefined} rel={bookingIsExternal ? 'noopener noreferrer' : undefined}>Book a free call</a>
+    )
+  }
+</p>

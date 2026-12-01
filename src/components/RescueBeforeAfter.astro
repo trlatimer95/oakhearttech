@@ -1,0 +1,61 @@
+---
+// Before/after for the industrial software rescue case study. Every figure and item here comes from that
+// case study (src/content/work/industrial-software-rescue.md). Keep them identical to what the page says.
+const before = [
+  'Boards stuck between stages, stopping production',
+  'Machines not doing steps critical to production',
+  'At least 50 defects critical or at risk of losing a customer',
+];
+const order = ['Safety and production failures', 'Customer pain', 'Efficiency and everything else'];
+---
+
+<figure class="my-10 not-prose" aria-labelledby="rba-caption">
+  <div class="grid gap-6 md:grid-cols-[1.1fr_auto_1fr] md:items-stretch">
+    <div class="card p-6">
+      <p class="eyebrow">Before</p>
+      <p class="mt-2 font-serif text-xl font-semibold text-ink">300+ open defects</p>
+      <ul class="mt-5 space-y-2">
+        {
+          before.map((b) => (
+            <li class="flex items-start gap-3 rounded-lg border border-line bg-paper px-3 py-2 text-sm">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#b3261e]" aria-hidden="true" />
+              <span class="text-ink">{b}</span>
+            </li>
+          ))
+        }
+        <li class="rounded-lg border border-dashed border-line px-3 py-2 text-sm text-muted">…and hundreds more</li>
+      </ul>
+      <p class="mt-4 text-sm text-muted">A long backlog, and no agreed order to fix it in.</p>
+    </div>
+
+    <div class="flex items-center justify-center text-oak" aria-hidden="true">
+      <svg class="h-8 w-8 rotate-90 md:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+      </svg>
+    </div>
+
+    <div class="card flex flex-col border-royal p-6 ring-2 ring-royal">
+      <p class="eyebrow">After</p>
+      <p class="mt-2 font-serif text-xl font-semibold text-ink">Every one fixed</p>
+      <div class="mt-5 flex-1 rounded-lg border border-line bg-paper p-4">
+        <p class="text-sm font-semibold text-ink">Ranked, then fixed in this order</p>
+        <ol class="mt-3 space-y-2">
+          {
+            order.map((o, i) => (
+              <li class="flex items-start gap-3 rounded border border-line bg-white px-3 py-2 text-sm">
+                <span class="mt-px font-serif font-semibold text-oak">{i + 1}</span>
+                <span class="text-ink">{o}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="mt-4 text-sm text-muted">
+        Most critical issues resolved within about six months. New issue reports almost stopped.
+      </p>
+    </div>
+  </div>
+  <figcaption id="rba-caption" class="mt-3 text-sm text-muted">
+    Machine-control software for an industrial equipment manufacturer, before and after.
+  </figcaption>
+</figure>

@@ -3,17 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTABand from '../components/CTABand.astro';
 import Photo from '../components/Photo.astro';
 import PageHero from '../components/PageHero.astro';
+import HeroContact from '../components/HeroContact.astro';
 
 // Experience is described by area, without employer names or dates. Case studies stay anonymized to match.
 const areas = [
   {
-    title: 'Running a small business',
-    text: 'Started and run a contracting and handyman company. Designed the processes and tools behind quoting, job checklists and bookkeeping, and cut the software bill by more than half.',
-    tags: ['Process design', 'QuickBooks', 'Asana', 'AI-assisted quoting'],
-  },
-  {
     title: 'Industrial and machine-control software',
-    text: 'The only engineer in the code on machine-control software for industrial equipment, integrating motion controllers, PLCs and sensors, plus a computer-vision tool.',
+    text: 'Took over machine-control software for industrial equipment with more than 300 open defects, as the only engineer in the code, and worked through all of them. Integrated motion controllers, PLCs and sensors, plus a computer-vision tool.',
     tags: ['C#', 'WinForms and WPF', 'Modbus', 'Python', 'OpenCV'],
   },
   {
@@ -30,6 +26,11 @@ const areas = [
     title: 'Financial services automation',
     text: 'One of the first programmers hired during a migration to a new core banking platform. Replaced manual spreadsheet routines with one-screen forms, bulk-load scripts and system integrations.',
     tags: ['Automation', 'SQL', 'SOAP', 'C#'],
+  },
+  {
+    title: 'Running a small business',
+    text: 'Started and run a contracting and handyman company. Designed the processes and tools behind quoting, job checklists and bookkeeping, and cut the software bill by more than half.',
+    tags: ['Process design', 'QuickBooks', 'Asana', 'AI-assisted quoting'],
   },
   {
     title: 'Interactive and VR',
@@ -49,29 +50,34 @@ const certs = [
 
 <BaseLayout
   title="About Tyler Latimer"
-  description="Oakheart Technologies is run by Tyler Latimer, a software engineer with 8+ years of experience who also owns a contracting and handyman business."
+  description="Oakheart Technologies is run by Tyler Latimer, a software engineer with 8+ years in C# and .NET who takes over troubled software and builds custom tools."
 >
   <PageHero>
     <div class="grid gap-12 md:grid-cols-[1.4fr_1fr] md:items-start">
     <div>
       <p class="eyebrow">About</p>
-      <h1 class="mt-3 text-4xl text-white md:text-6xl">An engineer who also runs a small business.</h1>
+      <h1 class="mt-3 text-4xl text-white md:text-6xl">An engineer who takes over troubled software.</h1>
       <div class="prose-measure mt-8 space-y-5 text-lg text-[#d7deeb]">
         <p>
-          I'm Tyler Latimer, a software engineer with more than eight years of experience in C# and .NET. I've built
-          enterprise systems, commerce platforms and machine-control software, and I've taken over struggling software and
-          turned it around.
+          I'm Tyler Latimer, a software engineer with more than eight years of experience, most of it in C# and .NET.
+          The work I do best is taking over software that's in trouble. I inherited machine-control software with more
+          than 300 open defects, as the only engineer in the code, and worked through all of them.
+        </p>
+        <p>
+          I've also built enterprise systems, commerce platforms and small custom tools from scratch, so when the right
+          answer is to build something new, I can do that too.
         </p>
         <p>
           I also own TRL Home Solutions, a contracting and handyman company I started on my own and have grown to a
-          working crew. That means I know the operational side of a small business firsthand: the quotes, the scheduling,
-          the paperwork at 9 pm. It's why I talk about outcomes, not technology.
+          working crew. That means I know what it's like to depend on software you didn't build and can't easily
+          replace. It's why I talk about outcomes, not technology.
         </p>
         <p>
           I've also spent several years as the sole developer on a multiplayer VR training simulator, so I can build
           interactive and simulation software, not just business tools.
         </p>
       </div>
+      <HeroContact />
     </div>
     <div class="mx-auto flex w-full max-w-[14rem] flex-col gap-8 md:mx-0 md:max-w-[20rem] md:justify-self-end">
       <figure class="w-full max-w-[14rem]">
@@ -146,7 +152,7 @@ const certs = [
       <p class="eyebrow">Experience</p>
       <h2 class="mt-3 text-3xl md:text-4xl">Where I've worked</h2>
       <p class="prose-measure mt-4 text-muted">
-        More than eight years across industrial, enterprise, financial and commerce software, plus a small business of my
+        More than eight years across industrial, enterprise, commerce and financial software, plus a small business of my
         own.
       </p>
       <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

@@ -10,3 +10,6 @@ dist/
 
 # Personal working documents (profiles, drafts). Keep out of the website repo.
 docs/
+
+# Ad creatives and other marketing working files. Keep out of the public website repo.
+marketing/

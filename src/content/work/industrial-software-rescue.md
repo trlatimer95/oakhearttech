@@ -4,10 +4,10 @@ client: 'Industrial equipment manufacturer'
 service: 'Software Rescue'
 origin: 'employee'
 seoTitle: 'Turning Around Troubled Software'
-seoDescription: 'A software rescue case study: 300+ open defects, ranked by customer pain and fixed in order, until new reports nearly stopped.'
+seoDescription: 'A software rescue case study: 300+ open defects, ranked by safety and production impact and fixed in order, until new reports nearly stopped.'
 summary: 'Machine-control software had a long list of open defects and a backlog that was hurting customers. I took over as the only engineer in the code, fixed what mattered most first, and new reports nearly stopped.'
 problem: 'More than 300 open defects, at least 50 of them critical or at risk of losing a customer. Machines weren''t doing things that were critical to production, and customer satisfaction was a priority.'
-fix: 'I learned the software and the hardware it drives. A long-serving staff engineer handled customer communication and decided what the correct result should be, while I worked in the code. Together we ranked every issue by customer pain, safety and production impact, and I fixed them in that order. One of the biggest wins was finding why boards got stuck during handoffs inside the machine.'
+fix: 'I learned the software and the hardware it drives. A long-serving staff engineer handled customer communication and decided what the correct result should be, while I worked in the code. Together we ranked every issue by safety and production impact, then customer pain, and I fixed them in that order. One of the biggest wins was finding why boards got stuck during handoffs inside the machine.'
 result: 'Most of the critical issues were resolved within about six months, and I eventually fixed every one of the 300+ defects that had been open. Customer satisfaction improved, and new issue reports almost stopped.'
 draft: false
 order: 1
@@ -24,8 +24,8 @@ critical or at risk of losing a customer.
 I was the only engineer in the code. A long-serving staff engineer handled customer communication and determined what
 the correct result should be, and we ranked issues together in a deliberate order:
 
-1. **Customer pain.** What was making customers most unhappy.
-2. **Safety and production failures.** Anything that could stop a customer's line.
+1. **Safety and production failures.** Anything that could stop a customer's line.
+2. **Customer pain.** What was making customers most unhappy.
 3. **Efficiency and everything else.**
 
 Many of the issues were things the machine simply wasn't doing that were critical to production, so fixing them

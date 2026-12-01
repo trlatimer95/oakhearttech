@@ -1,7 +1,7 @@
 ---
 title: 'A scheduling app that warms machines up automatically'
 client: 'Manufacturing company'
-service: 'Custom Software & Websites'
+service: 'Custom Software Development'
 origin: 'contract'
 seoTitle: 'Scheduling App for Machine Warm-Up'
 seoDescription: 'A custom desktop app that schedules a relay board so industrial machines start warming up automatically.'
@@ -10,7 +10,7 @@ problem: 'A machine needed to be switched on ahead of time so it could warm up, 
 fix: 'The company supplied a relay board. I built a small desktop application that talks to it and lets them schedule when each individual relay turns on, so the machine starts warming up automatically.'
 result: 'The company now uses it to start machines warming up on a schedule, without anyone having to switch them on by hand.'
 draft: false
-order: 5
+order: 2
 ---
 
 ## The problem

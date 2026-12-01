@@ -4,7 +4,7 @@ import Button from '../components/Button.astro';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Photo from '../components/Photo.astro';
-import { site } from '../data/site';
+import { site, bookingHref, bookingIsExternal } from '../data/site';
 
 // This page is the one that stays dark all the way down: the 3D castle scene in the hero is the showcase.
 const built = [
@@ -148,6 +148,31 @@ const built = [
           next game is ready, send me a note.
         </p>
         <Button href={`mailto:${site.email}?subject=Games%20and%20VR`} variant="brass" class="mt-5">Get in touch</Button>
+        <p class="mt-4 text-sm text-[#aab6cc]">
+          Or{' '}
+          <a
+            class="font-semibold text-paper underline decoration-brass underline-offset-4 hover:text-white"
+            href={bookingHref}
+            target={bookingIsExternal ? '_blank' : undefined}
+            rel={bookingIsExternal ? 'noopener noreferrer' : undefined}
+          >
+            book a free call
+          </a>
+          {
+            site.phone && (
+              <>
+                , or call or text{' '}
+                <a
+                  class="font-semibold whitespace-nowrap text-paper underline decoration-brass underline-offset-4 hover:text-white"
+                  href={`tel:+1${site.phone.replace(/[^0-9]/g, '')}`}
+                >
+                  {site.phone}
+                </a>
+              </>
+            )
+          }
+          .
+        </p>
       </div>
     </div>
   </section>

@@ -11,9 +11,10 @@ import { site } from '../data/site';
 >
   <PageHero>
     <p class="eyebrow">Contact</p>
-    <h1 class="mt-3 max-w-3xl text-4xl text-white md:text-6xl">Let’s talk about what’s slowing you down.</h1>
+    <h1 class="mt-3 max-w-3xl text-4xl text-white md:text-6xl">Tell me what’s not working.</h1>
     <p class="prose-measure mt-6 text-xl text-[#b8c1d4]">
-      I reply within 1 business day. Email: <a class="font-semibold text-brass underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
+      You don’t need to know the cause. Describe what’s going wrong, or what you need built, and I’ll take it
+      from there. I reply within 1 business day. Email: <a class="font-semibold text-brass underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>
       {
         site.phone && (
           <>
@@ -41,7 +42,7 @@ import { site } from '../data/site';
           site.bookingUrl ? (
             <>
               <p class="mt-2 text-muted">
-                Bring one frustrating process, recurring software expense or broken system. We'll talk through what's
+                Bring a system that keeps failing, a stalled project or a tool you need built. We'll talk through what's
                 happening, what you've tried, and whether I can help. No sales pitch.
               </p>
               <p class="mt-2 text-muted">Pick a time that works, and you'll get a calendar invite with a video link.</p>
@@ -54,6 +55,21 @@ import { site } from '../data/site';
             </p>
           )
         }
+        <figure class="mt-8 flex flex-col items-start gap-5 border-t border-line pt-7 sm:flex-row sm:items-center lg:flex-col lg:items-start">
+          <img
+            src="/images/tyler-latimer.webp"
+            alt="Tyler Latimer"
+            width="448"
+            height="448"
+            class="h-32 w-32 shrink-0 rounded-2xl border border-line object-cover shadow-sm sm:h-36 sm:w-36 lg:h-60 lg:w-60"
+            loading="lazy"
+          />
+          <figcaption>
+            <span class="block font-serif text-xl font-semibold text-ink">You'll be talking with me.</span>
+            <span class="mt-1 block text-sm text-muted">Tyler Latimer, founder. Spokane, WA.</span>
+            <span class="mt-3 block text-muted">No sales team and no handoff. The person on the call is the engineer who does the work.</span>
+          </figcaption>
+        </figure>
       </div>
 
       <!-- Form -->
@@ -82,7 +98,7 @@ import { site } from '../data/site';
           ))
         }
         <div>
-          <label for="message" class="block text-sm font-semibold text-ink">What’s slowing you down?</label>
+          <label for="message" class="block text-sm font-semibold text-ink">What’s not working, or what do you need built?</label>
           <textarea
             id="message"
             name="message"

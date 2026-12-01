@@ -4,14 +4,14 @@ import { site, bookingHref, bookingIsExternal } from '../data/site';
 interface Props {
   title?: string;
   text?: string;
-  // Call and text buttons instead of the booking button.
+  // Lead with call and text (for services where people want help now); booking drops to a text link.
   direct?: boolean;
 }
 const phoneDigits = `+1${site.phone.replace(/\D/g, '')}`;
 const {
   direct = false,
   title = `Not sure where to start? Book a free <span class="whitespace-nowrap">30-minute</span> call.`,
-  text = `Bring one frustrating process, recurring software expense or broken system. We'll talk through what's happening, what you've tried, and whether I can help. If there's a fit, I'll explain the best next step.`,
+  text = `Bring a broken system, a stalled project or a problem no off-the-shelf tool solves. We'll talk through what's happening, what you've tried, and whether I can help. If there's a fit, I'll explain the best next step.`,
 } = Astro.props;
 ---
 
@@ -28,11 +28,29 @@ const {
             <Button href={`sms:${phoneDigits}`} variant="outline-light">Text</Button>
           </>
         ) : (
-          <Button href={bookingHref} external={bookingIsExternal} variant="brass">Book a free 30-minute call</Button>
+          <>
+            <Button href={bookingHref} external={bookingIsExternal} variant="brass">Book a free 30-minute call</Button>
+            {site.phone && <Button href={`tel:${phoneDigits}`} variant="outline-light">Call or text {site.phone}</Button>}
+          </>
         )
       }
       <Button href={`mailto:${site.email}`} variant="outline-light">Email {site.email}</Button>
     </div>
+    {
+      direct && site.phone && (
+        <p class="mt-5 text-paper/80">
+          Or{' '}
+          <a
+            class="font-semibold text-paper underline decoration-brass underline-offset-4 hover:text-white"
+            href={bookingHref}
+            target={bookingIsExternal ? '_blank' : undefined}
+            rel={bookingIsExternal ? 'noopener noreferrer' : undefined}
+          >
+            book a free 30-minute call
+          </a>
+        </p>
+      )
+    }
     <p class="mt-6 text-sm text-paper/70">{site.location}</p>
   </div>
 </section>

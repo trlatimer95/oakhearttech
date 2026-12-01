@@ -3,9 +3,11 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CTABand from '../../components/CTABand.astro';
 import PageHero from '../../components/PageHero.astro';
+import HeroContact from '../../components/HeroContact.astro';
 import { ph } from '../../lib/ph';
 import { originLong } from '../../lib/origin';
 import BeforeAfter from '../../components/BeforeAfter.astro';
+import RescueBeforeAfter from '../../components/RescueBeforeAfter.astro';
 
 export async function getStaticPaths() {
   const work = await getCollection('work');
@@ -30,6 +32,7 @@ const blocks = [
     <p class="mt-4 inline-block rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-sm text-[#b8c1d4]">
       {originLong[d.origin]}
     </p>
+    <HeroContact lead="Dealing with something similar?" class="mt-6" />
   </PageHero>
 
   <section class="on-dark blueprint">
@@ -51,6 +54,7 @@ const blocks = [
 
   <article class="wrap section">
     {entry.id === 'credit-union-workflows' && <div class="mb-12"><BeforeAfter /></div>}
+    {entry.id === 'industrial-software-rescue' && <div class="mb-12"><RescueBeforeAfter /></div>}
 
     <div class="prose-measure space-y-4 [&_a]:font-semibold [&_a]:text-royal [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-8 [&_h2]:text-2xl">
       <Content />

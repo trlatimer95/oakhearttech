@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { site } from '../data/site';
+import { site, bookingHref, bookingIsExternal } from '../data/site';
 import { services } from '../data/services';
 const year = new Date().getFullYear();
 ---
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="md:col-span-2">
       <Logo tone="light" />
       <p class="mt-4 max-w-sm text-paper/80">
-        Careful engineering.<br />Efficient processes.<br />Problems solved at the source.
+        Software rescue.<br />Custom development.<br />Problems solved at the source.
       </p>
       <p class="mt-4 text-paper/80">
         <a class="underline decoration-brass underline-offset-4 hover:text-white" href={`mailto:${site.email}`}
@@ -53,6 +53,16 @@ const year = new Date().getFullYear();
         <li><a class="text-paper/80 hover:text-white" href="/work/">Work</a></li>
         <li><a class="text-paper/80 hover:text-white" href="/interactive/">Games &amp; VR</a></li>
         <li><a class="text-paper/80 hover:text-white" href="/contact/">Contact</a></li>
+        <li>
+          <a
+            class="text-paper/80 hover:text-white"
+            href={bookingHref}
+            target={bookingIsExternal ? '_blank' : undefined}
+            rel={bookingIsExternal ? 'noopener noreferrer' : undefined}
+          >
+            Book a free call
+          </a>
+        </li>
         {site.linkedin && <li><a class="text-paper/80 hover:text-white" href={site.linkedin}>LinkedIn</a></li>}
         {site.github && <li><a class="text-paper/80 hover:text-white" href={site.github}>GitHub</a></li>}
         {site.facebook && <li><a class="text-paper/80 hover:text-white" href={site.facebook}>Facebook</a></li>}

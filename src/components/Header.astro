@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
-import { bookingHref, bookingIsExternal } from '../data/site';
+import { site, bookingHref, bookingIsExternal } from '../data/site';
 
 interface Props {
   tone?: 'light' | 'dark';
@@ -17,6 +17,7 @@ const links = [
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
+const phoneDigits = site.phone ? `+1${site.phone.replace(/\D/g, '')}` : '';
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
 ---
@@ -30,7 +31,7 @@ const isActive = (href: string) => path.startsWith(href);
   <div class="wrap flex items-center justify-between py-3">
     <a href="/" aria-label="Oakheart Technologies, home"><Logo tone={dark ? 'light' : 'color'} /></a>
 
-    <nav aria-label="Main" class="hidden items-center gap-7 md:flex">
+    <nav aria-label="Main" class="hidden items-center gap-4 whitespace-nowrap md:flex lg:gap-7">
       {
         links.map((l) => (
           <a
@@ -46,6 +47,21 @@ const isActive = (href: string) => path.startsWith(href);
           </a>
         ))
       }
+      {
+        site.phone && (
+          <a
+            href={`tel:${phoneDigits}`}
+            aria-label={`Call ${site.phone}`}
+            class:list={[
+              'inline-flex items-center gap-2 text-[0.95rem] font-semibold whitespace-nowrap',
+              dark ? 'text-paper hover:text-white' : 'text-ink hover:text-royal',
+            ]}
+          >
+            <Icon name="phone" class="h-4 w-4 text-brass" />
+            <span class="hidden lg:inline">{site.phone}</span>
+          </a>
+        )
+      }
       <Button
         href={bookingHref}
         external={bookingIsExternal}
@@ -56,15 +72,32 @@ const isActive = (href: string) => path.startsWith(href);
       </Button>
     </nav>
 
-    <button
-      id="menu-toggle"
-      class:list={['rounded-lg p-2.5 md:hidden', dark ? 'text-paper' : 'text-ink']}
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      aria-label="Open menu"
-    >
-      <Icon name="menu" />
-    </button>
+    <div class="flex items-center gap-1 md:hidden">
+      {
+        site.phone && (
+          <a
+            href={`tel:${phoneDigits}`}
+            aria-label={`Call ${site.phone}`}
+            class:list={[
+              'inline-flex min-h-11 items-center gap-2 rounded-lg border-2 px-3 text-[0.95rem] font-semibold',
+              dark ? 'border-brass text-paper hover:bg-white/10' : 'border-royal text-royal hover:bg-white',
+            ]}
+          >
+            <Icon name="phone" class="h-4 w-4" />
+            Call
+          </a>
+        )
+      }
+      <button
+        id="menu-toggle"
+        class:list={['rounded-lg p-2.5', dark ? 'text-paper' : 'text-ink']}
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
   </div>
 
   <nav
@@ -85,6 +118,17 @@ const isActive = (href: string) => path.startsWith(href);
       }
       <Button href={bookingHref} external={bookingIsExternal} variant={dark ? 'brass' : 'primary'} class="mt-2">
         Book a free 30-minute call
+      </Button>
+      {
+        site.phone && (
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <Button href={`tel:${phoneDigits}`} variant={dark ? 'outline-light' : 'secondary'}>Call</Button>
+            <Button href={`sms:${phoneDigits}`} variant={dark ? 'outline-light' : 'secondary'}>Text</Button>
+          </div>
+        )
+      }
+      <Button href={`mailto:${site.email}`} variant={dark ? 'outline-light' : 'secondary'} class="mt-2">
+        Email {site.email}
       </Button>
     </div>
   </nav>
