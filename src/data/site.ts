@@ -4,7 +4,7 @@ export const site = {
   legalName: 'Oakheart Technologies LLC',
   url: 'https://oakhearttech.com',
   email: 'tyler@oakhearttech.com',
-  location: 'Spokane, WA',
+  location: 'Spokane Valley, WA',
   tagline: 'Software rescue. Custom development. Problems solved at the source.',
 
   // Microsoft Bookings page URL. Until this is set, "Book a call" buttons go to /contact#book.

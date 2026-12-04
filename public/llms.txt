@@ -2,7 +2,7 @@
 
 > Software rescue. Custom development. Problems solved at the source.
 
-Oakheart Technologies is a software consultancy in Spokane, Washington, run by software engineer Tyler Latimer and serving small and mid-size businesses locally and remotely across the United States. Its main work is software rescue: taking over software someone else built (broken, unreliable, stalled, abandoned by its developer, or built quickly with AI), finding the root causes and making it reliable. It also builds custom software when no off-the-shelf tool fits. The strongest experience is in C# and .NET. Engagements start with a free 30-minute call; a rescue then begins with a fixed-price assessment that produces a written, ranked list of fixes. Clients own the code, accounts and documentation.
+Oakheart Technologies is a software consultancy in Spokane Valley, Washington, run by software engineer Tyler Latimer and serving small and mid-size businesses locally and remotely across the United States. Its main work is software rescue: taking over software someone else built (broken, unreliable, stalled, abandoned by its developer, or built quickly with AI), finding the root causes and making it reliable. It also builds custom software when no off-the-shelf tool fits. The strongest experience is in C# and .NET. Engagements start with a free 30-minute call; a rescue then begins with a fixed-price assessment that produces a written, ranked list of fixes. Clients own the code, accounts and documentation.
 
 ## Main services
 - [Software Rescue](https://oakhearttech.com/services/software-rescue/): taking over, assessing and repairing broken, stalled, abandoned or AI-built software, starting with a fixed-price assessment and a ranked fix list
