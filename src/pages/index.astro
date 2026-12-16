@@ -5,10 +5,10 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import CTABand from '../components/CTABand.astro';
 import FAQ from '../components/FAQ.astro';
-import CheckupBoard from '../components/CheckupBoard.astro';
 import Photo from '../components/Photo.astro';
 import RescueBeforeAfter from '../components/RescueBeforeAfter.astro';
 import AppShowcase from '../components/AppShowcase.astro';
+import FounderNote from '../components/FounderNote.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { testimonials } from '../data/testimonials';
 import { site, bookingHref, bookingIsExternal } from '../data/site';
@@ -16,13 +16,14 @@ import { originShort } from '../lib/origin';
 
 const phoneDigits = `+1${site.phone.replace(/\D/g, '')}`;
 
-const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+// The homepage shows the entries ordered below 4; /work/ lists everything.
+const work = (await getCollection('work')).filter((w) => w.data.order < 4).sort((a, b) => a.data.order - b.data.order);
 
 // Each pain leads to the service that fixes it.
 const pains = [
   { icon: 'lifebuoy', text: 'It crashes, runs slowly or loses data, and nobody knows why', href: '/services/software-rescue/', cta: 'See how a rescue works' },
   { icon: 'lifebuoy', text: 'The developer who built it is gone', href: '/services/software-rescue/', cta: 'See how a rescue works' },
-  { icon: 'lifebuoy', text: 'An app built fast with AI isn’t ready for real customers', href: '/services/software-rescue/', cta: 'See how a rescue works' },
+  { icon: 'lifebuoy', text: 'An app built fast with AI isn’t ready for real customers', href: '/fix-ai-generated-code/', cta: 'See how I fix AI-generated code' },
   { icon: 'code', text: 'No off-the-shelf tool does the job', href: '/services/custom-software/', cta: 'See how I build' },
   { icon: 'code', text: 'A spreadsheet has quietly become critical', href: '/services/custom-software/', cta: 'See how I build' },
   { icon: 'copy', text: 'The same data gets typed into several systems', href: '/services/automation-integrations/', cta: 'See how I fix this' },
@@ -30,16 +31,31 @@ const pains = [
 
 // Figures come from the case studies. Keep them identical to what those pages say.
 const proof = [
-  { figure: '300+', label: 'open defects on machine-control software, all eventually fixed, with new reports nearly stopping' },
   { figure: '10+ steps → 1', label: 'a weekly spreadsheet routine replaced with a one-screen form' },
   { figure: '−20%', label: 'monthly cloud spend on an e-commerce platform, after a thorough review of every resource' },
 ];
 
-// The three beats of a Software Rescue assessment, under the board.
+// The real rescue shown in the hero. Figures match /work/industrial-software-rescue/.
+const rescue = [
+  { figure: '300+', label: 'open defects inherited' },
+  { figure: '50+', label: 'critical or at risk of losing a customer' },
+  { figure: '~6 months', label: 'to resolve most of the critical ones' },
+  { figure: 'All', label: 'of the 300+ eventually fixed' },
+];
+
+// The three beats of a Software Rescue assessment, under the example.
 const checkupSteps = [
   { t: 'Get it running', d: 'I get access, run the software and reproduce the problems you’re seeing.' },
   { t: 'Find the root causes', d: 'Each problem is traced to its cause, not its symptom.' },
   { t: 'Get the ranked fix list', d: 'A written report on what to fix first and the effort for each. It’s yours to keep, whether or not you hire me.' },
+];
+
+const assessmentTerms = [
+  'One application, at a fixed price quoted up front',
+  'A written report within 5 business days of getting access, with the root causes and a ranked fix list',
+  'The report is yours to keep, whether or not you hire me',
+  'If you hire me for the fix work, the fee is credited toward it',
+  'A code and configuration review, not a security audit or penetration test',
 ];
 
 const why = [
@@ -51,7 +67,7 @@ const why = [
 const faqs = [
   {
     q: 'Can you take over software someone else built?',
-    a: 'Yes, it’s the work I do most. I start with an assessment: I get the software running, reproduce the problems, and give you a ranked list of fixes with the effort for each. You decide what to fix from there.',
+    a: 'Yes, it’s the work I do most. I start with a Software Rescue Assessment: I get the software running, reproduce the problems, and give you a ranked list of fixes with the effort for each. You decide what to fix from there.',
   },
   {
     q: 'What if my last developer disappeared?',
@@ -59,7 +75,7 @@ const faqs = [
   },
   {
     q: 'What does a typical project cost?',
-    a: 'It depends on scope, so it starts with a free 30-minute call. If there’s a fit, I quote the work in writing before anything begins, as a fixed price wherever the scope is clear enough. Small fixes are small jobs. Larger or more technical work starts with a paid review or assessment, credited toward the project that follows. Prices exclude any applicable sales tax.',
+    a: 'It depends on scope, so it starts with a quick call or text. If there’s a fit, I quote the work in writing before anything begins, as a fixed price wherever the scope is clear enough. Small fixes are small jobs. For software that needs rescuing, the usual next step is a Software Rescue Assessment of one app, at a fixed price quoted up front. Within 5 business days of getting access, you get a written report with the root causes and a ranked fix list, and it’s yours to keep, whether or not you hire me. If you hire me for the fix work, the assessment fee is credited toward it. Prices exclude any applicable sales tax.',
   },
   {
     q: 'Do you work with businesses outside Spokane?',
@@ -105,8 +121,8 @@ const faqs = [
             <em class="block font-normal text-brass not-italic">Build what’s missing.</em>
           </h1>
           <p class="prose-measure mt-6 text-xl text-[#b8c1d4]">
-            I take over troubled applications, track down recurring failures, and build custom tools when the software
-            you have can’t do the job.
+            I take over broken or unfinished software, even if someone else built it, track down recurring failures, and
+            build custom tools when the software you have can’t do the job.
           </p>
           <p class="mt-3 text-sm font-medium text-[#97a2b9]">Based in Spokane Valley, WA. Working locally and remotely.</p>
           <div class="mt-9 flex flex-wrap gap-4">
@@ -125,22 +141,28 @@ const faqs = [
               </p>
             )
           }
+          <FounderNote />
         </div>
-        <div class="tablet">
-          <div class="screen">
-            <div class="vp">
-              <iframe
-                data-src="/console/"
-                title="Animated example of a software rescue: an inherited order system is taken over, the cause of its lost orders is found and fixed, and the number lost each week drops to zero"
-                tabindex="-1"></iframe>
-            </div>
-          </div>
-          <p class="mt-5 text-center text-[0.8rem] text-[#7f8aa3]">
-            A made-up rescue: the cause found, the fix made, and the result on the owner's dashboard.
-          </p>
+        <div class="rounded-2xl border border-[#2c3a5e] bg-[#0b1324]/80 p-6 md:p-8">
+          <p class="eyebrow">A real rescue · Earlier role</p>
+          <h2 class="mt-3 text-2xl text-white md:text-3xl">Inherited machine-control software, turned around</h2>
+          <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-6">
+            {
+              rescue.map((r) => (
+                <div class="flex flex-col border-t border-[#23304d] pt-3">
+                  <dt class="order-2 mt-1 text-sm leading-relaxed text-[#97a2b9]">{r.label}</dt>
+                  <dd class="font-serif text-3xl font-semibold text-white md:text-4xl">{r.figure}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-6 text-[#d7deeb]">I was the only engineer in the code, and new issue reports almost stopped.</p>
+          <a href="/work/industrial-software-rescue/" class="mt-4 inline-flex min-h-11 items-center font-semibold text-brass underline underline-offset-4">
+            Read how I turned it around
+          </a>
         </div>
       </div>
-      <dl class="mt-16 grid gap-6 border-t border-[#23304d] pt-8 sm:grid-cols-3 md:mt-20">
+      <dl class="mt-16 grid gap-6 border-t border-[#23304d] pt-8 sm:grid-cols-2 md:mt-20">
         {
           proof.map((p) => (
             <div class="sm:border-l sm:border-[#23304d] sm:pl-7 sm:first:border-0 sm:first:pl-0">
@@ -212,12 +234,27 @@ const faqs = [
         Here's how a software rescue{' '}
         <span class="mark" data-draw>starts.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 8, 140 26, 200 14 S 280 10, 296 18"></path></svg></span>
       </h2>
-      <p class="mt-4 max-w-[38em] text-lg leading-relaxed text-[#aab6cc]">
+      <p class="mt-4 max-w-[38em] text-lg leading-relaxed text-[#e9edf5]">
+        The first step is a Software Rescue Assessment: one app, at a fixed price quoted up front.
+      </p>
+      <p class="mt-3 max-w-[38em] text-lg leading-relaxed text-[#aab6cc]">
         Before I change anything, I map how the software really works: what's breaking in red, the fixes worth making
         first in green.
       </p>
-      <div class="mt-9">
-        <CheckupBoard variant="rescue" />
+      <div class="mx-auto mt-9 max-w-3xl">
+        <div class="tablet">
+          <div class="screen">
+            <div class="vp">
+              <iframe
+                data-src="/console/"
+                title="Animated example of a software rescue: an inherited order system is taken over, the cause of its lost orders is found and fixed, and the number lost each week drops to zero"
+                tabindex="-1"></iframe>
+            </div>
+          </div>
+          <p class="mt-5 text-center text-[0.8rem] text-[#7f8aa3]">
+            A made-up rescue: the cause found, the fix made, and the result on the owner's dashboard.
+          </p>
+        </div>
       </div>
 
       <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_0.95fr] lg:items-start">
@@ -245,15 +282,43 @@ const faqs = [
         </figure>
       </div>
 
+      <div class="mt-12">
+        <h3 class="text-xl text-white">What the Software Rescue Assessment includes</h3>
+        <ul class="mt-4 grid gap-3 text-[0.95rem] text-[#aab6cc] md:grid-cols-2">
+          {
+            assessmentTerms.map((t) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 text-brass">
+                  <Icon name="check" />
+                </span>
+                <span>{t}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
       <div class="mt-14 flex flex-col items-start gap-5 rounded-2xl border border-[#2c3a5e] bg-[#0b1324]/70 px-6 py-6 md:px-7">
         <div>
-          <p class="font-serif text-2xl font-semibold text-white">It starts with a free 30-minute call.</p>
-          <p class="mt-1 text-[0.95rem] text-[#aab6cc]">Tell me where the software is failing. If an assessment is the right next step, I'll quote it as a fixed price before any work starts.</p>
+          <p class="font-serif text-2xl font-semibold text-white">Start with a quick call or text.</p>
+          <p class="mt-1 text-[0.95rem] text-[#aab6cc]">Tell me where the software is failing. If it's something I can help with, we'll set up a 30-minute call or get started. No charge to ask, and any work is priced in writing first.</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <Button href={bookingHref} external={bookingIsExternal} variant="brass">Book a free 30-minute call</Button>
+          {site.phone && <Button href={`tel:${phoneDigits}`} variant="brass">Call {site.phone}</Button>}
+          {site.phone && <Button href={`sms:${phoneDigits}`} variant="outline-light">Text</Button>}
           <Button href="/services/software-rescue/" variant="outline-light">See how a rescue works</Button>
         </div>
+        <p class="text-[0.95rem] text-[#aab6cc]">
+          Or{' '}
+          <a
+            class="font-semibold text-paper underline decoration-brass underline-offset-4 hover:text-white"
+            href={bookingHref}
+            target={bookingIsExternal ? '_blank' : undefined}
+            rel={bookingIsExternal ? 'noopener noreferrer' : undefined}
+          >
+            book a free 30-minute call
+          </a>
+        </p>
       </div>
     </div>
   </section>
@@ -279,7 +344,7 @@ const faqs = [
             </p>
             <RescueBeforeAfter />
           </div>
-          <div class="grid gap-6 md:grid-cols-3">
+          <div class:list={['grid gap-6', work.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3']}>
             {work.map((w) => (
               <a href={`/work/${w.id}/`} class="card reveal block p-6 transition-shadow hover:shadow-lg">
                 {w.data.draft && <span class="ph text-xs font-semibold">DRAFT PLACEHOLDER</span>}

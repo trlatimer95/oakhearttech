@@ -48,28 +48,17 @@ const isActive = (href: string) => path.startsWith(href);
         ))
       }
       {
-        site.phone && (
-          <a
-            href={`tel:${phoneDigits}`}
-            aria-label={`Call ${site.phone}`}
-            class:list={[
-              'inline-flex items-center gap-2 text-[0.95rem] font-semibold whitespace-nowrap',
-              dark ? 'text-paper hover:text-white' : 'text-ink hover:text-royal',
-            ]}
-          >
-            <Icon name="phone" class="h-4 w-4 text-brass" />
-            <span class="hidden lg:inline">{site.phone}</span>
-          </a>
+        site.phone ? (
+          <Button href={`tel:${phoneDigits}`} variant={dark ? 'outline-light' : 'primary'} class="gap-2 !px-4 !py-2 text-[0.95rem]">
+            <Icon name="phone" class="h-4 w-4" />
+            Call or text<span class="hidden lg:inline">{site.phone}</span>
+          </Button>
+        ) : (
+          <Button href={bookingHref} external={bookingIsExternal} variant={dark ? 'outline-light' : 'primary'} class="!px-4 !py-2 text-[0.95rem]">
+            Book a free call
+          </Button>
         )
       }
-      <Button
-        href={bookingHref}
-        external={bookingIsExternal}
-        variant={dark ? 'outline-light' : 'primary'}
-        class="!px-4 !py-2 text-[0.95rem]"
-      >
-        Book a free call
-      </Button>
     </nav>
 
     <div class="flex items-center gap-1 md:hidden">
@@ -116,17 +105,17 @@ const isActive = (href: string) => path.startsWith(href);
           </a>
         ))
       }
-      <Button href={bookingHref} external={bookingIsExternal} variant={dark ? 'brass' : 'primary'} class="mt-2">
-        Book a free 30-minute call
-      </Button>
       {
         site.phone && (
           <div class="mt-2 grid grid-cols-2 gap-2">
-            <Button href={`tel:${phoneDigits}`} variant={dark ? 'outline-light' : 'secondary'}>Call</Button>
-            <Button href={`sms:${phoneDigits}`} variant={dark ? 'outline-light' : 'secondary'}>Text</Button>
+            <Button href={`tel:${phoneDigits}`} variant={dark ? 'brass' : 'primary'}>Call</Button>
+            <Button href={`sms:${phoneDigits}`} variant={dark ? 'brass' : 'primary'}>Text</Button>
           </div>
         )
       }
+      <Button href={bookingHref} external={bookingIsExternal} variant={dark ? 'outline-light' : 'secondary'} class="mt-2">
+        Book a free 30-minute call
+      </Button>
       <Button href={`mailto:${site.email}`} variant={dark ? 'outline-light' : 'secondary'} class="mt-2">
         Email {site.email}
       </Button>

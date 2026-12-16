@@ -150,6 +150,20 @@ const built = [
         <Button href={`mailto:${site.email}?subject=Games%20and%20VR`} variant="brass" class="mt-5">Get in touch</Button>
         <p class="mt-4 text-sm text-[#aab6cc]">
           Or{' '}
+          {
+            site.phone && (
+              <>
+                call or text{' '}
+                <a
+                  class="font-semibold whitespace-nowrap text-paper underline decoration-brass underline-offset-4 hover:text-white"
+                  href={`tel:+1${site.phone.replace(/[^0-9]/g, '')}`}
+                >
+                  {site.phone}
+                </a>
+                , or{' '}
+              </>
+            )
+          }
           <a
             class="font-semibold text-paper underline decoration-brass underline-offset-4 hover:text-white"
             href={bookingHref}
@@ -158,20 +172,6 @@ const built = [
           >
             book a free call
           </a>
-          {
-            site.phone && (
-              <>
-                , or call or text{' '}
-                <a
-                  class="font-semibold whitespace-nowrap text-paper underline decoration-brass underline-offset-4 hover:text-white"
-                  href={`tel:+1${site.phone.replace(/[^0-9]/g, '')}`}
-                >
-                  {site.phone}
-                </a>
-              </>
-            )
-          }
-          .
         </p>
       </div>
     </div>

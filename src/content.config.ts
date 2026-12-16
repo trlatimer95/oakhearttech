@@ -6,7 +6,7 @@ const work = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
   schema: z.object({
     title: z.string(),
-    client: z.string(),
+    client: z.string().optional(),
     service: z.string(),
     summary: z.string(),
     problem: z.string(),

@@ -35,11 +35,20 @@ const year = new Date().getFullYear();
       <ul class="mt-4 space-y-2">
         {
           services.map((s) => (
-            <li>
-              <a class="text-paper/80 hover:text-white" href={`/services/${s.slug}/`}>
-                {s.title}
-              </a>
-            </li>
+            <>
+              <li>
+                <a class="text-paper/80 hover:text-white" href={`/services/${s.slug}/`}>
+                  {s.title}
+                </a>
+              </li>
+              {s.slug === 'software-rescue' && (
+                <li>
+                  <a class="text-paper/80 hover:text-white" href="/fix-ai-generated-code/">
+                    Fix AI-Generated Code
+                  </a>
+                </li>
+              )}
+            </>
           ))
         }
         <li><a class="text-paper/80 hover:text-white" href="/website-evaluation/">Free Website Evaluation</a></li>

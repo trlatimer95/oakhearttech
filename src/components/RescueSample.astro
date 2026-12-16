@@ -1,0 +1,62 @@
+---
+import Logo from './Logo.astro';
+// A shortened, made-up example of the Software Rescue Assessment report.
+const ratings = [
+  { area: 'Core features', rating: 'Good', note: 'Booking and dispatch work as intended' },
+  { area: 'Reliability', rating: 'Needs work', note: 'Errors are swallowed, so failures are silent' },
+  { area: 'Performance', rating: 'Poor', note: 'The schedule page makes hundreds of database calls per load' },
+  { area: 'Hosting and access', rating: 'Risky', note: 'Passwords in the code, backups not verified' },
+];
+const fixes = [
+  { issue: 'Schedule page takes 20+ seconds on a busy day', cause: 'One database query per appointment', effort: 'Small' },
+  { issue: 'Anyone with the code can read the database password', cause: 'Secrets stored in the source code', effort: 'Small' },
+  { issue: 'Failed bookings can look like they succeeded', cause: 'Errors caught and ignored', effort: 'Small to medium' },
+];
+---
+
+<figure class="mx-auto w-full max-w-3xl" aria-labelledby="rescue-sample-caption">
+  <div class="overflow-hidden rounded-xl border border-line bg-white shadow-[0_8px_30px_rgb(14_26_51/0.10)]">
+    <div class="flex items-center justify-between gap-4 border-b border-line bg-paper px-5 py-3">
+      <Logo variant="emblem" class="!h-8" />
+      <span class="rounded bg-[#FFF4C9] px-2.5 py-1 text-[0.7rem] font-bold tracking-wider text-[#5C4700]">SAMPLE</span>
+    </div>
+
+    <div class="px-5 py-6 sm:px-8">
+      <p class="eyebrow">Software Rescue Assessment</p>
+      <h3 class="mt-1 text-2xl">Verdict: worth saving, with a focused fix</h3>
+      <p class="mt-1 text-sm text-muted">A field scheduling web app · A full rebuild is not justified</p>
+
+      <dl class="mt-5 text-sm">
+        {
+          ratings.map((r) => (
+            <div class="grid gap-x-4 border-b border-line py-2.5 last:border-0 sm:grid-cols-[10rem_6rem_1fr]">
+              <dt class="font-medium text-ink">{r.area}</dt>
+              <dd class="font-semibold text-royal">{r.rating}</dd>
+              <dd class="text-muted">{r.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h4 class="mt-6 font-sans text-sm font-semibold tracking-wider text-oak uppercase">First fixes, ranked</h4>
+      <ol class="mt-2 text-sm">
+        {
+          fixes.map((f, n) => (
+            <li class="flex gap-3 border-b border-line py-3 last:border-0">
+              <span class="font-serif text-lg font-semibold text-oak">{n + 1}</span>
+              <span>
+                <span class="block font-medium text-ink">{f.issue}</span>
+                <span class="block text-muted">
+                  Root cause: {f.cause} · Effort: {f.effort}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+  <figcaption id="rescue-sample-caption" class="mt-3 text-center text-sm text-muted">
+    A made-up example of the written report you receive, shortened. Real reports are specific to your software.
+  </figcaption>
+</figure>

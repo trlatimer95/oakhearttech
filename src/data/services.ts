@@ -31,6 +31,8 @@ export interface Service {
   processTitle: string;
   process: { title: string; text: string }[];
   stance?: string;
+  // One line of evidence under the hero buttons, linking to the case study it comes from.
+  proof?: { text: string; href: string };
   // Optional dedicated section, linkable at #websites.
   websites?: { title: string; text: string; items: string[] };
   // Optional photos and illustrations, shown after the "what you get" section.
@@ -58,8 +60,8 @@ export const services: Service[] = [
     icon: 'clipboard',
     board: 'checkup',
     summary: 'During the working session, we evaluate the focus you choose. You then get a written report with the suggested fixes, ranked by priority, with cost and time saved for each.',
-    price: 'Quoted on a free call',
-    priceNote: `We agree the focus and a fixed price on a free call, before any work starts. The fee is credited toward any project that follows. ${TAX}`,
+    price: 'Quoted after we talk',
+    priceNote: `After a quick call or text, we agree the focus and a fixed price before any work starts. The fee is credited toward any project that follows. ${TAX}`,
     figures: [
       {
         name: '/images/office/checkup-report-printed',
@@ -98,7 +100,7 @@ export const services: Service[] = [
       'A Workflow Checkup for small and mid-size businesses: a working session and a written report with the suggested fixes, ranked by priority.',
     heroTitle: 'Find out what’s actually slowing you down.',
     heroLead:
-      'You know something is inefficient. You just don’t know what to fix first. The Workflow Checkup gives you a short written report, ranked by priority, so you can decide with real numbers in front of you. It’s a common next step after a free call, and you pick the focus: a workflow, software costs, where AI fits, or the numbers you wish you could see.',
+      'You know something is inefficient. You just don’t know what to fix first. The Workflow Checkup gives you a short written report, ranked by priority, so you can decide with real numbers in front of you. It’s a common next step after we first talk, and you pick the focus: a workflow, software costs, where AI fits, or the numbers you wish you could see.',
     focus: {
       title: 'Choose your focus',
       intro: 'During the working session, we evaluate the focus you pick. You then get a written report with the suggested fixes, ranked by priority.',
@@ -127,7 +129,7 @@ export const services: Service[] = [
     ],
     processTitle: 'How it works',
     process: [
-      { title: 'Call', text: 'A free 30-minute call. If a checkup is the right next step, we agree the focus and the price there.' },
+      { title: 'Call or text', text: 'A quick check that it’s a fit. If a checkup is the right next step, we agree the focus and the price, on a 30-minute call if it needs one.' },
       { title: 'Intake', text: 'A short form about your tools and what’s slowing you down.' },
       { title: 'Session', text: 'We discuss the process from start to finish. You show me; I ask questions.' },
       { title: 'Report', text: 'You get the written report within a week of the session.' },
@@ -159,8 +161,8 @@ export const services: Service[] = [
     intakeDemo: true,
     summary:
       'Find where AI actually helps, then build the workflows: lead intake, follow-up and customer updates, with plain scripts wherever exactness matters.',
-    price: 'Quoted after a free call',
-    priceNote: `It starts with a free call. The usual next step is a Workflow Checkup with an AI focus, at a fixed price credited toward setup. Setup is quoted after, as a fixed price or hourly. ${TAX}`,
+    price: 'Quoted after we talk',
+    priceNote: `It starts with a quick call or text. The usual next step is a Workflow Checkup with an AI focus, at a fixed price credited toward setup. Setup is quoted after, as a fixed price or hourly. ${TAX}`,
     figures: [
       {
         name: '/images/illustrations/lead-intake-workflow',
@@ -202,7 +204,7 @@ export const services: Service[] = [
     ],
     processTitle: 'How it works',
     process: [
-      { title: 'Listen', text: 'A free call to understand your business and what you want from AI.' },
+      { title: 'Listen', text: 'A quick call or text about your business and what you want from AI, then a longer call if it needs one.' },
       { title: 'Evaluate', text: 'The Workflow Checkup, AI focus: a written report on what uses AI, what uses a script and what stays manual.' },
       { title: 'Build', text: 'Set up the workflows you choose, with logging, checks and a person approving customer-facing messages.' },
       { title: 'Hand off', text: 'A walkthrough for your team and support as you put it to use.' },
@@ -258,8 +260,8 @@ export const services: Service[] = [
     seoTitle: 'Business Process Automation',
     icon: 'plug',
     summary: 'Find the manual process behind the busywork, then connect the tools so the data moves on its own.',
-    price: 'Quoted after a free call',
-    priceNote: `It starts with a free call. Projects are quoted as a fixed price once the scope is clear, often after a Workflow Checkup. A single small automation is a modest job, and larger connected sets cost more. ${TAX}`,
+    price: 'Quoted after we talk',
+    priceNote: `It starts with a quick call or text. Projects are quoted as a fixed price once the scope is clear, often after a Workflow Checkup. A single small automation is a modest job, and larger connected sets cost more. ${TAX}`,
     metaDescription:
       'Workflow automation and software integrations for small and mid-size businesses: connect your existing tools and cut double data entry.',
     heroTitle: 'Make your tools talk to each other.',
@@ -283,7 +285,7 @@ export const services: Service[] = [
     ],
     processTitle: 'How a project runs',
     process: [
-      { title: 'Listen', text: 'A free call to understand the business and the problem.' },
+      { title: 'Listen', text: 'A quick call or text about the business and the problem, then a longer call if it needs one.' },
       { title: 'Diagnose', text: 'Agree on scope and price in writing, usually after a Workflow Checkup.' },
       { title: 'Fix', text: 'Fixed-scope work with regular check-ins, so you see progress.' },
       { title: 'Hand off', text: 'Documentation, training, and the accounts are yours.' },
@@ -309,8 +311,8 @@ export const services: Service[] = [
     seoTitle: 'Dashboards & Business Reporting',
     icon: 'gauge',
     summary: 'The numbers you wish you could see, pulled from the tools you already use and kept current on one screen.',
-    price: 'Quoted after a free call',
-    priceNote: `It starts with a free call. The usual next step is a Workflow Checkup with a reporting focus, at a fixed price credited toward the build. The dashboard itself is quoted as a fixed price after it, based on how many sources it draws from and how clean they are. ${TAX}`,
+    price: 'Quoted after we talk',
+    priceNote: `It starts with a quick call or text. The usual next step is a Workflow Checkup with a reporting focus, at a fixed price credited toward the build. The dashboard itself is quoted as a fixed price after it, based on how many sources it draws from and how clean they are. ${TAX}`,
     metaDescription:
       'Dashboards and reporting for small and mid-size businesses: the numbers you need, pulled from accounting, CRM and job tracking, kept current on one screen.',
     heroTitle: 'The numbers you wish you could see, on one screen.',
@@ -337,7 +339,7 @@ export const services: Service[] = [
     ],
     processTitle: 'How it works',
     process: [
-      { title: 'Listen', text: 'A free call about the questions you want answered and where the data lives.' },
+      { title: 'Listen', text: 'A quick call or text, then a longer call if needed, about the questions you want answered and where the data lives.' },
       { title: 'Checkup', text: 'The Workflow Checkup, reporting focus: a written report on the metrics, the sources and the build.' },
       { title: 'Build', text: 'Connect the sources, define the numbers, build the screens, and check them against what you know to be true.' },
       { title: 'Hand off', text: 'A walkthrough for your team, documentation, and a check-in once it has run for a month.' },
@@ -399,7 +401,7 @@ export const services: Service[] = [
     liveSites: [{ name: 'TRL Home Solutions', href: 'https://trlhomesolutions.com', note: 'the website for my contracting company' }],
     processTitle: 'How a project runs',
     process: [
-      { title: 'Listen', text: 'A free call to understand the business and the goal.' },
+      { title: 'Listen', text: 'A quick call or text about the business and the goal, then a longer call if it needs one.' },
       { title: 'Map', text: 'A written plan, scope and price before any build begins.' },
       { title: 'Build', text: 'Regular check-ins. Changes to scope are agreed in writing first.' },
       { title: 'Hand off', text: 'Documentation, training, and you own what you paid for.' },
@@ -422,9 +424,10 @@ export const services: Service[] = [
     icon: 'lifebuoy',
     board: 'rescue',
     badge: 'Core service',
+    proof: { text: '300+ open defects in inherited software. Every one fixed.', href: '/work/industrial-software-rescue/' },
     summary: 'Software someone else built that keeps breaking, a stalled project, or an AI-built app that isn’t ready for production: taken over, diagnosed, then fixed in order of what’s costing you most.',
-    price: 'Assessment quoted per project',
-    priceNote: `The assessment is a fixed-price first step, quoted after a short look at the code because a small web app and a large platform are very different jobs. It’s credited toward the fix. Fixes are quoted after, as a fixed price or hourly. ${TAX}`,
+    price: 'Fixed price, quoted up front',
+    priceNote: `The first step is a Software Rescue Assessment of one app. I quote it after a short look at the code, because a small web app and a large platform are very different jobs. It’s credited toward the fix. Fixes are quoted after, as a fixed price or hourly. ${TAX}`,
     metaDescription:
       'Software rescue: I take over broken, stalled or AI-generated software, find the root causes, and fix it or tell you plainly when to rebuild.',
     heroTitle: 'Software someone else built, made reliable again.',
@@ -440,7 +443,7 @@ export const services: Service[] = [
       'You have paid a lot and have little that works.',
       'Your website is slow, down, or full of broken links, or its contact form doesn’t deliver.',
     ],
-    includesTitle: 'What an assessment covers',
+    includesTitle: 'What the Software Rescue Assessment includes',
     includes: [
       'Getting the software running and reproducing the problems you’re seeing',
       'Review of the code, hosting, accounts and documentation',
@@ -448,6 +451,9 @@ export const services: Service[] = [
       'A ranked fix list, with the root cause and the effort for each item',
       'Options with estimated costs: finish it, fix parts, or rebuild',
       'A recommendation, including when rebuilding is cheaper',
+      'A written report within 5 business days of getting access, yours to keep whether or not you hire me',
+      'The fee credited toward the fix work if you hire me for it',
+      'A code and configuration review, not a security audit or penetration test',
     ],
     websites: {
       title: 'Websites that are slow, down or broken',
@@ -461,11 +467,12 @@ export const services: Service[] = [
     },
     processTitle: 'The rescue process',
     process: [
-      { title: 'Assess', text: 'I review what exists and talk to you about what it was supposed to do.' },
-      { title: 'Diagnose', text: 'What works, what’s broken, and what’s risky.' },
-      { title: 'Options', text: 'Two or three paths with honest cost and time estimates.' },
-      { title: 'Stabilize', text: 'Secure accounts, fix critical issues, stop the bleeding.' },
-      { title: 'Fix and hand over', text: 'Work through the list in priority order, with a note and a test for each fix, then documentation so you’re never dependent on me.' },
+      { title: 'Call or text', text: 'What’s going wrong, and whether it’s something I do.' },
+      { title: 'Scope and quote', text: 'A short look at the code, then a fixed price in writing for the assessment.' },
+      { title: 'Get it running', text: 'You give me access, and I reproduce the problems without changing your live system.' },
+      { title: 'Find the root causes', text: 'Code, data and backups, security basics, tests, hosting and who controls the accounts.' },
+      { title: 'Ranked fix list', text: 'A written report: each fix with its root cause and effort, and whether to fix or rebuild.' },
+      { title: 'Fix and hand over', text: 'Secure accounts and fix critical issues first, then work through the list in priority order, with a note and a test for each fix, then documentation so you’re never dependent on me.' },
     ],
     stance: 'Honesty over optimism: if it’s cheaper to rebuild, I’ll tell you.',
     faqs: [
@@ -479,7 +486,7 @@ export const services: Service[] = [
       },
       {
         q: 'Is this an emergency service?',
-        a: 'No. I reply the same business day and plan the work with you, but I don’t offer round-the-clock cover.',
+        a: 'No. I reply within 1 business day and plan the work with you, but I don’t offer round-the-clock cover.',
       },
       {
         q: 'What if my last developer disappeared?',
@@ -501,8 +508,8 @@ export const services: Service[] = [
     seoTitle: 'Software Subscription Cost Review',
     icon: 'gauge',
     summary: 'Find the overlapping tools, unused seats and over-tiered plans you’re paying for, then have me set up what I recommend.',
-    price: 'Quoted after a free call',
-    priceNote: `It starts with a free call. The usual next step is a Workflow Checkup with a cost focus, at a fixed price set so it pays for itself quickly and credited toward the implementation. Setting up what I recommend is quoted after, as a fixed price or hourly. ${TAX}`,
+    price: 'Quoted after we talk',
+    priceNote: `It starts with a quick call or text. The usual next step is a Workflow Checkup with a cost focus, at a fixed price set so it pays for itself quickly and credited toward the implementation. Setting up what I recommend is quoted after, as a fixed price or hourly. ${TAX}`,
     metaDescription:
       'Find overlapping tools, unused seats and oversized plans in your software subscriptions, with a written list of savings and help setting it up.',
     heroTitle: 'Stop paying for software you don’t use, or use twice.',
@@ -529,7 +536,7 @@ export const services: Service[] = [
     ],
     processTitle: 'How it works',
     process: [
-      { title: 'Scope', text: 'A free call to see what you use and where the bills come from.' },
+      { title: 'Scope', text: 'A quick call or text, then a longer call if needed, to see what you use and where the bills come from.' },
       { title: 'Inventory', text: 'Bank or card statements, invoices and admin exports. Read-only access at most.' },
       { title: 'Analyze', text: 'Go through every line: used, unused, overlapping or too big.' },
       { title: 'Report', text: 'A written list within 5 business days, ranked by savings.' },
