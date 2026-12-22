@@ -1,6 +1,6 @@
 // Google Ads conversion tracking. Does nothing until site.googleAds.id is set (see src/data/site.ts).
 // Loaded on every page by BaseLayout. Pages call trackConversion() after something actually succeeds,
-// such as a form that was really delivered, not on a button click.
+// such as a form that was really delivered. Booking, call and text links are the exception: see initAds().
 
 import { site } from '../data/site';
 
@@ -45,13 +45,14 @@ export function initAds() {
   if (document.readyState === 'complete') later();
   else addEventListener('load', later, { once: true });
 
-  // "Book a call" links go to Microsoft Bookings, so the click is all that can be seen from here.
-  if (site.bookingUrl) {
-    document.addEventListener('click', (e) => {
-      const a = (e.target as Element | null)?.closest?.('a');
-      if (a && a.href.startsWith(site.bookingUrl)) trackConversion('bookingClick');
-    });
-  }
+  // Booking links go to Microsoft Bookings, and call and text links open the visitor's phone app, so the click is all
+  // that can be seen from here.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a');
+    if (!a) return;
+    if (site.bookingUrl && a.href.startsWith(site.bookingUrl)) trackConversion('bookingClick');
+    else if (/^(tel|sms):/i.test(a.href)) trackConversion('callClick');
+  });
 }
 
 export function trackConversion(name: ConversionName) {

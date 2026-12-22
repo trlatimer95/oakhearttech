@@ -34,6 +34,7 @@ export const site = {
       contactForm: 'c320CI-JhrkdEOCW6JdF', // primary: contact form delivered
       evaluationRun: 'EjXiCI2KhrkdEOCW6JdF', // secondary: a website evaluation finished its quick checks
       bookingClick: 'V9ZgCIqKhrkdEOCW6JdF', // secondary: clicked through to the Bookings page
+      callClick: 'l4ZKCMiTudIdEOCW6JdF', // secondary: tapped a call or text link
     },
   },
   // Cloudflare Web Analytics token. Blank = analytics script not included.
