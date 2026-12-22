@@ -61,7 +61,7 @@ import { site } from '../data/site';
         >
           Send message
         </button>
-        <p id="form-status" role="status" class="text-sm font-medium"></p>
+        <p role="status" class="text-sm font-medium"></p>
       </form>
 
       <!-- Other ways to reach me -->
@@ -121,59 +121,7 @@ import { site } from '../data/site';
   </section>
 </BaseLayout>
 
-<script is:inline>
-  // Load the captcha only when someone starts using the form. That keeps third-party cookies and scripts off the page
-  // until they're needed, which is better for privacy and for page speed.
-  (function () {
-    var form = document.getElementById('contact-form');
-    if (!form) return;
-    var loaded = false;
-    function load() {
-      if (loaded) return;
-      loaded = true;
-      var s = document.createElement('script');
-      s.src = 'https://web3forms.com/client/script.js';
-      s.async = true;
-      s.defer = true;
-      document.body.appendChild(s);
-    }
-    ['focusin', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
-      form.addEventListener(e, load, { once: true, passive: true });
-    });
-  })();
-</script>
-
 <script>
-  import { trackConversion } from '../scripts/ads';
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const status = document.getElementById('form-status');
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!status) return;
-    const key = form.dataset.accessKey;
-    if (!key) {
-      status.textContent = 'The form isn’t set up yet. Please email me directly instead.';
-      return;
-    }
-    const captcha = form.querySelector('textarea[name="h-captcha-response"]') as HTMLTextAreaElement | null;
-    if (captcha && !captcha.value) {
-      status.textContent = 'Please complete the captcha above, then send again.';
-      return;
-    }
-    status.textContent = 'Sending…';
-    try {
-      const data = new FormData(form);
-      data.append('access_key', key);
-      data.append('subject', 'New website inquiry: Oakheart Technologies');
-      data.append('from_name', 'Oakheart website');
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-      const result = await res.json();
-      if (!result.success) throw new Error('rejected');
-      form.reset();
-      status.textContent = 'Thanks, message sent. I’ll reply within 1 business day.';
-      trackConversion('contactForm');
-    } catch {
-      status.textContent = 'Something went wrong. Please email me directly instead.';
-    }
-  });
+  import { setUpContactForm } from '../scripts/contact-form';
+  setUpContactForm('contact-form');
 </script>

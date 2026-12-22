@@ -5,7 +5,9 @@ import Icon from '../components/Icon.astro';
 import CTABand from '../components/CTABand.astro';
 import FAQ from '../components/FAQ.astro';
 import PageHero from '../components/PageHero.astro';
+import GetStarted from '../components/GetStarted.astro';
 import FounderNote from '../components/FounderNote.astro';
+import { assessment, firstCall } from '../data/assessment';
 import { site, bookingHref, bookingIsExternal } from '../data/site';
 
 const phoneDigits = `+1${site.phone.replace(/\D/g, '')}`;
@@ -41,7 +43,7 @@ const faqs = [
   },
   {
     q: 'What does it cost to fix AI-generated code?',
-    a: 'It depends on the app, so it starts with a quick call or text. The Software Rescue Assessment covers one app, at a fixed price quoted up front, and it’s credited toward the fix work if you hire me. Prices exclude any applicable sales tax.',
+    a: `It depends on the app, so it starts with a quick call or text, then a Software Rescue Assessment. ${assessment.sentence} ${assessment.large} Fixes are quoted after it. Prices exclude any applicable sales tax.`,
   },
 ];
 ---
@@ -79,6 +81,8 @@ const faqs = [
     <FounderNote />
   </PageHero>
 
+  <GetStarted question="What does the app do, and where is it falling short?" />
+
   <section class="bg-white">
     <div class="wrap section">
       <h2 class="text-3xl md:text-4xl">Common problems in AI-generated code</h2>
@@ -103,7 +107,7 @@ const faqs = [
       <h2 class="mt-3 text-3xl text-white md:text-4xl">Start with a Software Rescue Assessment</h2>
       <p class="mt-4 max-w-[40em] text-lg leading-relaxed text-[#aab6cc]">
         It starts with a quick call or text. Tell me what the app does and where it’s falling short. If an assessment is
-        the right next step, I’ll quote it as a fixed price before any work starts.
+        the right next step, I’ll confirm the scope and price in writing before any work starts.
       </p>
       <p class="mt-3 max-w-[40em] text-lg leading-relaxed text-[#aab6cc]">The Software Rescue Assessment covers one app:</p>
       <ol class="mt-10 grid gap-6 md:grid-cols-3">
@@ -118,7 +122,7 @@ const faqs = [
         }
       </ol>
       <p class="mt-10 max-w-[40em] leading-relaxed text-[#e9edf5]">
-        If you hire me for the fix work, the fee is credited toward it. Fixed price, quoted up front.
+        {assessment.sentence} {assessment.large}
       </p>
       <p class="mt-3 max-w-[40em] leading-relaxed text-[#e9edf5]">
         I’ll also tell you honestly whether the code is worth keeping or whether starting clean is the better investment.
@@ -154,5 +158,5 @@ const faqs = [
     </div>
   </section>
 
-  <CTABand />
+  <CTABand text={`${firstCall} If I miss you, I reply within 1 business day.`} />
 </BaseLayout>

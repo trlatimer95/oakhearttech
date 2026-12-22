@@ -1,3 +1,5 @@
+import { assessment } from './assessment';
+
 // Service copy follows the brief. Prices are placeholders until the owner decides them.
 // A responsive image in public/images: `name` is the path without the "-{width}.webp" suffix.
 export interface Figure {
@@ -33,8 +35,6 @@ export interface Service {
   stance?: string;
   // One line of evidence under the hero buttons, linking to the case study it comes from.
   proof?: { text: string; href: string };
-  // Optional dedicated section, linkable at #websites.
-  websites?: { title: string; text: string; items: string[] };
   // Optional photos and illustrations, shown after the "what you get" section.
   figures?: Figure[];
   // Optional photo beside the hero text.
@@ -426,8 +426,8 @@ export const services: Service[] = [
     badge: 'Core service',
     proof: { text: '300+ open defects in inherited software. Every one fixed.', href: '/work/industrial-software-rescue/' },
     summary: 'Software someone else built that keeps breaking, a stalled project, or an AI-built app that isn’t ready for production: taken over, diagnosed, then fixed in order of what’s costing you most.',
-    price: 'Fixed price, quoted up front',
-    priceNote: `The first step is a Software Rescue Assessment of one app. I quote it after a short look at the code, because a small web app and a large platform are very different jobs. It’s credited toward the fix. Fixes are quoted after, as a fixed price or hourly. ${TAX}`,
+    price: `Assessment: ${assessment.price}`,
+    priceNote: `The first step is a Software Rescue Assessment. ${assessment.sentence} ${assessment.large} Fixes are quoted after, as a fixed price or hourly. ${TAX}`,
     metaDescription:
       'Software rescue: I take over broken, stalled or AI-generated software, find the root causes, and fix it or tell you plainly when to rebuild.',
     heroTitle: 'Software someone else built, made reliable again.',
@@ -441,10 +441,10 @@ export const services: Service[] = [
       'Deadlines keep slipping, and nobody can say when it will be done.',
       'Someone used AI to generate the code, and it breaks whenever you change anything.',
       'You have paid a lot and have little that works.',
-      'Your website is slow, down, or full of broken links, or its contact form doesn’t deliver.',
     ],
     includesTitle: 'What the Software Rescue Assessment includes',
     includes: [
+      assessment.item,
       'Getting the software running and reproducing the problems you’re seeing',
       'Review of the code, hosting, accounts and documentation',
       'A plain-language report on what works, what doesn’t, and what’s risky',
@@ -455,20 +455,10 @@ export const services: Service[] = [
       'The fee credited toward the fix work if you hire me for it',
       'A code and configuration review, not a security audit or penetration test',
     ],
-    websites: {
-      title: 'Websites that are slow, down or broken',
-      text: 'A website is software too, and it can be rescued the same way: look at what’s there, fix what’s hurting you, and say plainly if something isn’t worth fixing.',
-      items: [
-        'Slow pages and errors',
-        'Broken links, and contact forms that don’t deliver',
-        'Expired certificates, and who controls the domain and hosting',
-        'Basic search fixes, such as missing page titles and descriptions',
-      ],
-    },
     processTitle: 'The rescue process',
     process: [
       { title: 'Call or text', text: 'What’s going wrong, and whether it’s something I do.' },
-      { title: 'Scope and quote', text: 'A short look at the code, then a fixed price in writing for the assessment.' },
+      { title: 'Confirm the scope', text: 'The assessment is a flat price for one app, confirmed in writing before you pay. Unusually large software is quoted separately.' },
       { title: 'Get it running', text: 'You give me access, and I reproduce the problems without changing your live system.' },
       { title: 'Find the root causes', text: 'Code, data and backups, security basics, tests, hosting and who controls the accounts.' },
       { title: 'Ranked fix list', text: 'A written report: each fix with its root cause and effort, and whether to fix or rebuild.' },

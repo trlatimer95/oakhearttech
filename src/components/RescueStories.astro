@@ -1,0 +1,37 @@
+---
+// Two case studies on the Software Rescue page. Keep the figures identical to what the case studies say.
+import Icon from './Icon.astro';
+
+const stories = [
+  {
+    title: 'Turning around software with hundreds of open defects',
+    text: 'I inherited machine-control software with 300+ open defects, at least 50 of them critical. I ranked them, fixed most of the critical ones within about six months, and eventually fixed all of them. New issue reports almost stopped.',
+    href: '/work/industrial-software-rescue/',
+  },
+  {
+    title: 'From an AI-built prototype to a production-ready app',
+    text: 'An AI-generated prototype mostly worked but wasn’t ready for real users. Within 3 months, it was production-ready: secure, tested, and moved into beta testing.',
+    href: '/work/ai-prototype-production-ready/',
+  },
+];
+---
+
+<section class="bg-white">
+  <div class="wrap pb-16 md:pb-24">
+    <h2 class="text-3xl md:text-4xl">Rescues I’ve worked on</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        stories.map((s) => (
+          <a href={s.href} class="card flex flex-col p-6 transition-shadow hover:shadow-lg">
+            <p class="eyebrow">Earlier role · Software Rescue</p>
+            <h3 class="mt-2 text-xl">{s.title}</h3>
+            <p class="mt-3 text-muted">{s.text}</p>
+            <p class="mt-auto flex items-center gap-1 pt-4 text-sm font-semibold text-royal">
+              Read the story <Icon name="arrow" class="h-4 w-4" />
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

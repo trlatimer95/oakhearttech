@@ -1,0 +1,65 @@
+---
+// Booking card and short message form, directly under the hero on the ad landing pages. Use once per page.
+// Booking is a link, not an embed: the Bookings page is very tall, and clicks inside a frame can't be counted.
+import Button from './Button.astro';
+import { site, bookingHref, bookingIsExternal } from '../data/site';
+
+interface Props {
+  question?: string;
+}
+const { question = 'What does the software do, and what’s going wrong?' } = Astro.props;
+const input = 'mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2.5 text-base';
+const fields = [
+  { id: 'name', label: 'Name', type: 'text', auto: 'name', required: true },
+  { id: 'email', label: 'Email', type: 'email', auto: 'email', required: true },
+  { id: 'phone', label: 'Phone (optional)', type: 'tel', auto: 'tel', required: false },
+];
+---
+
+<section id="get-started" class="scroll-mt-20">
+  <div class="wrap section">
+    <h2 class="text-3xl md:text-4xl">Tell me what’s going wrong</h2>
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+      <div class="card p-6 md:p-7">
+        <h3 class="text-2xl">Book a free 30-minute call</h3>
+        <p class="mt-2 text-muted">Pick a time that works, and you’ll get a calendar invite with a video link.</p>
+        <Button href={bookingHref} external={bookingIsExternal} class="mt-6">Pick a time</Button>
+      </div>
+      <form id="rescue-form" class="card space-y-4 p-6 md:p-7" data-access-key={site.web3formsAccessKey}>
+        <h3 class="text-2xl">Or send me a short message</h3>
+        <div>
+          <label for="rescue-message" class="block text-sm font-semibold text-ink">{question}</label>
+          <textarea id="rescue-message" name="message" rows="4" required class={input}></textarea>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {
+            fields.map((f) => (
+              <div>
+                <label for={`rescue-${f.id}`} class="block text-sm font-semibold text-ink">
+                  {f.label}
+                </label>
+                <input id={`rescue-${f.id}`} name={f.id} type={f.type} required={f.required} autocomplete={f.auto} class={input} />
+              </div>
+            ))
+          }
+        </div>
+        <!-- Honeypot (Web3Forms "botcheck"): real people leave this empty -->
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <!-- hCaptcha, injected by the Web3Forms client script. Enabled in the Web3Forms dashboard. -->
+        <div class="h-captcha" data-captcha="true"></div>
+        <button
+          type="submit"
+          class="rounded-lg border-2 border-royal bg-royal px-5 py-3 text-base font-semibold text-white hover:bg-royal-dark"
+        >
+          Send message
+        </button>
+        <p role="status" class="text-sm font-medium"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { setUpContactForm } from '../scripts/contact-form';
+  setUpContactForm('rescue-form');
+</script>

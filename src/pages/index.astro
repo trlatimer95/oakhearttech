@@ -11,6 +11,7 @@ import AppShowcase from '../components/AppShowcase.astro';
 import FounderNote from '../components/FounderNote.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { testimonials } from '../data/testimonials';
+import { assessment, firstCall } from '../data/assessment';
 import { site, bookingHref, bookingIsExternal } from '../data/site';
 import { originShort } from '../lib/origin';
 
@@ -51,7 +52,7 @@ const checkupSteps = [
 ];
 
 const assessmentTerms = [
-  'One application, at a fixed price quoted up front',
+  assessment.item,
   'A written report within 5 business days of getting access, with the root causes and a ranked fix list',
   'The report is yours to keep, whether or not you hire me',
   'If you hire me for the fix work, the fee is credited toward it',
@@ -75,7 +76,7 @@ const faqs = [
   },
   {
     q: 'What does a typical project cost?',
-    a: 'It depends on scope, so it starts with a quick call or text. If there’s a fit, I quote the work in writing before anything begins, as a fixed price wherever the scope is clear enough. Small fixes are small jobs. For software that needs rescuing, the usual next step is a Software Rescue Assessment of one app, at a fixed price quoted up front. Within 5 business days of getting access, you get a written report with the root causes and a ranked fix list, and it’s yours to keep, whether or not you hire me. If you hire me for the fix work, the assessment fee is credited toward it. Prices exclude any applicable sales tax.',
+    a: `It depends on scope, so it starts with a quick call or text. If there’s a fit, I quote the work in writing before anything begins, as a fixed price wherever the scope is clear enough. Small fixes are small jobs. For software that needs rescuing, the usual next step is a Software Rescue Assessment. ${assessment.sentence} ${assessment.large} Within 5 business days of getting access, you get a written report with the root causes and a ranked fix list, and it’s yours to keep, whether or not you hire me. Prices exclude any applicable sales tax.`,
   },
   {
     q: 'Do you work with businesses outside Spokane?',
@@ -117,8 +118,8 @@ const faqs = [
         <div>
           <p class="eyebrow [text-wrap:balance]">Software rescue and custom development</p>
           <h1 class="mt-4 max-w-4xl text-[2.125rem] leading-[1.08] text-white sm:text-5xl md:text-6xl lg:text-[2.6rem] xl:text-[3.25rem]">
-            <span class="block">Fix what’s failing.</span>{' '}
-            <em class="block font-normal text-brass not-italic">Build what’s missing.</em>
+            <span class="block">Your software is stuck or breaking.</span>{' '}
+            <em class="block font-normal text-brass not-italic">I get it working.</em>
           </h1>
           <p class="prose-measure mt-6 text-xl text-[#b8c1d4]">
             I take over broken or unfinished software, even if someone else built it, track down recurring failures, and
@@ -235,7 +236,7 @@ const faqs = [
         <span class="mark" data-draw>starts.<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 8, 140 26, 200 14 S 280 10, 296 18"></path></svg></span>
       </h2>
       <p class="mt-4 max-w-[38em] text-lg leading-relaxed text-[#e9edf5]">
-        The first step is a Software Rescue Assessment: one app, at a fixed price quoted up front.
+        The first step is a Software Rescue Assessment: one app, at a flat {assessment.price}.
       </p>
       <p class="mt-3 max-w-[38em] text-lg leading-relaxed text-[#aab6cc]">
         Before I change anything, I map how the software really works: what's breaking in red, the fixes worth making
@@ -301,7 +302,7 @@ const faqs = [
       <div class="mt-14 flex flex-col items-start gap-5 rounded-2xl border border-[#2c3a5e] bg-[#0b1324]/70 px-6 py-6 md:px-7">
         <div>
           <p class="font-serif text-2xl font-semibold text-white">Start with a quick call or text.</p>
-          <p class="mt-1 text-[0.95rem] text-[#aab6cc]">Tell me where the software is failing. If it's something I can help with, we'll set up a 30-minute call or get started. No charge to ask, and any work is priced in writing first.</p>
+          <p class="mt-1 text-[0.95rem] text-[#aab6cc]">{firstCall} Any work is priced in writing first.</p>
         </div>
         <div class="flex flex-wrap gap-3">
           {site.phone && <Button href={`tel:${phoneDigits}`} variant="brass">Call {site.phone}</Button>}
@@ -432,7 +433,7 @@ const faqs = [
     </div>
   </section>
 
-  <CTABand />
+  <CTABand text={`${firstCall} If I miss you, I reply within 1 business day.`} />
 </BaseLayout>
 
 <script>

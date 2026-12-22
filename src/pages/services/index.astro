@@ -6,10 +6,11 @@ import PageHero from '../../components/PageHero.astro';
 import HeroContact from '../../components/HeroContact.astro';
 import FAQ from '../../components/FAQ.astro';
 import { services } from '../../data/services';
+import { assessment } from '../../data/assessment';
 import { ph } from '../../lib/ph';
 
 const costs = [
-  { t: 'Software rescue', d: 'The Software Rescue Assessment is a fixed price, quoted up front for one app and credited toward the fix. Fixes are quoted after it, from the ranked list.' },
+  { t: 'Software rescue', d: `It starts with a Software Rescue Assessment. ${assessment.sentence} Fixes are quoted after it, from the ranked list.` },
   {
     t: 'Custom software',
     d: 'Priced by size. A small tool costs a fraction of a full platform build.',

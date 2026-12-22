@@ -6,12 +6,15 @@ import CTABand from '../../components/CTABand.astro';
 import FAQ from '../../components/FAQ.astro';
 import SampleReport from '../../components/SampleReport.astro';
 import RescueSample from '../../components/RescueSample.astro';
+import GetStarted from '../../components/GetStarted.astro';
+import RescueStories from '../../components/RescueStories.astro';
 import FounderNote from '../../components/FounderNote.astro';
 import Photo from '../../components/Photo.astro';
 import PageHero from '../../components/PageHero.astro';
 import CheckupBoard from '../../components/CheckupBoard.astro';
 import { services, type Service } from '../../data/services';
 import { site, bookingHref, bookingIsExternal } from '../../data/site';
+import { firstCall } from '../../data/assessment';
 import { ph } from '../../lib/ph';
 import Testimonial from '../../components/Testimonial.astro';
 import { testimonials } from '../../data/testimonials';
@@ -23,6 +26,7 @@ export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const service = Astro.props.s as Service;
+const isRescue = service.slug === 'software-rescue';
 const quotes = testimonials.filter((t) => t.services.includes(service.slug));
 ---
 
@@ -61,7 +65,7 @@ const quotes = testimonials.filter((t) => t.services.includes(service.slug));
             </a>
           </p>
         )}
-        {service.slug === 'software-rescue' && <FounderNote />}
+        {isRescue && <FounderNote />}
         {
           service.proof && (
             <p class="mt-8 max-w-xl border-l-4 border-brass pl-4 font-serif text-xl text-white">
@@ -87,6 +91,8 @@ const quotes = testimonials.filter((t) => t.services.includes(service.slug));
     </div>
   </PageHero>
 
+  {isRescue && <GetStarted />}
+
   <!-- 2. Signs -->
   <section class="bg-white">
     <div class="wrap section">
@@ -105,6 +111,8 @@ const quotes = testimonials.filter((t) => t.services.includes(service.slug));
       </ul>
     </div>
   </section>
+
+  {isRescue && <RescueStories />}
 
   {
     service.focus && (
@@ -207,39 +215,10 @@ const quotes = testimonials.filter((t) => t.services.includes(service.slug));
   }
 
   {
-    service.slug === 'software-rescue' && (
+    isRescue && (
       <div class="wrap pb-16 md:pb-24">
         <RescueSample />
       </div>
-    )
-  }
-
-  {
-    service.websites && (
-      <section id="websites" class="scroll-mt-24">
-        <div class="wrap pb-16 md:pb-24">
-          <div class="card p-7 md:p-10">
-            <h2 class="text-3xl md:text-4xl">{service.websites.title}</h2>
-            <p class="prose-measure mt-4 text-muted">{service.websites.text}</p>
-            <ul class="mt-6 grid gap-3 md:grid-cols-2">
-              {service.websites.items.map((t) => (
-                <li class="flex gap-3">
-                  <span class="mt-0.5 text-royal">
-                    <Icon name="check" />
-                  </span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="mt-8 flex flex-col gap-4 rounded-xl bg-[#f1ede3] p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
-              <p class="text-[1.05rem]">
-                <b class="text-ink">See where your site stands.</b> Speed, Google, email and security, graded in about 30 seconds.
-              </p>
-              <Button href="/website-evaluation/" variant="primary" class="shrink-0">Free website evaluation</Button>
-            </div>
-          </div>
-        </div>
-      </section>
     )
   }
 
@@ -327,7 +306,7 @@ const quotes = testimonials.filter((t) => t.services.includes(service.slug));
         text="Tell me what's wrong, and I'll tell you what it will take. I usually reply the same day."
       />
     ) : (
-      <CTABand />
+      <CTABand text={isRescue ? `${firstCall} If I miss you, I reply within 1 business day.` : undefined} />
     )
   }
 </BaseLayout>
