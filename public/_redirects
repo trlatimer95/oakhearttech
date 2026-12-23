@@ -2,3 +2,7 @@
 # without browsers or printed QR codes holding on to the old one.
 /book  https://bookings.cloud.microsoft/book/OakheartTechnologies1@oakhearttech.com/  302
 /book/ https://bookings.cloud.microsoft/book/OakheartTechnologies1@oakhearttech.com/  302
+
+# The Practical AI page was merged into Automation & Practical AI. Permanent, so search engines move over.
+/services/ai-implementation  /services/automation-integrations/  301
+/services/ai-implementation/ /services/automation-integrations/  301

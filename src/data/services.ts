@@ -45,7 +45,7 @@ export interface Service {
   intakeDemo?: boolean;
   // Live sites to link beneath the "what you get" list.
   liveSites?: { name: string; href: string; note: string }[];
-  // The focus areas a visitor can pick for the checkup (only the Workflow Checkup has this).
+  // A row of cards under the signs: checkup focus areas, or the ways to start with automation and AI.
   focus?: { title: string; intro: string; items: { t: string; d: string }[] };
   faqs: { q: string; a: string }[];
 }
@@ -154,15 +154,15 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'ai-implementation',
-    title: 'Practical AI Implementation',
-    seoTitle: 'Practical AI Implementation',
-    icon: 'users',
+    slug: 'automation-integrations',
+    title: 'Automation & Practical AI',
+    seoTitle: 'Business Automation & AI Setup',
+    icon: 'plug',
     intakeDemo: true,
     summary:
-      'Find where AI actually helps, then build the workflows: lead intake, follow-up and customer updates, with plain scripts wherever exactness matters.',
+      'I look at the workflow first. Exact, repeatable steps get a simple script or automation. AI helps with the rest, such as sorting your inbox, drafting replies and research, and you approve anything a customer sees.',
     price: 'Quoted after we talk',
-    priceNote: `It starts with a quick call or text. The usual next step is a Workflow Checkup with an AI focus, at a fixed price credited toward setup. Setup is quoted after, as a fixed price or hourly. ${TAX}`,
+    priceNote: `It starts with a quick call or text. Projects are quoted as a fixed price once the scope is clear, often after a Workflow Checkup, which is credited toward the work. A single automation or an assistant setup is a modest job, and larger connected sets cost more. Any subscriptions you need are billed to you directly by the provider. ${TAX}`,
     figures: [
       {
         name: '/images/illustrations/lead-intake-workflow',
@@ -174,130 +174,82 @@ export const services: Service[] = [
       },
     ],
     metaDescription:
-      'Practical AI for small and mid-size businesses: find where AI saves real time, then build checked workflows for lead intake, follow-up and customer updates.',
-    heroTitle: 'Use AI where it helps. Build it so it holds up.',
+      'Business automation and practical AI: connect the tools you have, cut double entry, and set up an AI assistant for your inbox, replies and research.',
+    heroTitle: 'Less retyping. Less inbox. Nothing sent without you.',
     heroLead:
-      'Ads keep promising that AI will transform your business, and most of them promise far more than the tools deliver. I look at how your work actually flows, decide which steps need AI and which are better as a plain script, and build the workflows, such as lead intake, follow-up and customer updates, with a person checking anything that reaches a customer.',
+      'I look at how your work actually flows, then take the busywork out of it. That can mean connecting your tools so the data moves on its own, or setting up an AI assistant that sorts your inbox and drafts replies. Exact jobs get a plain script, AI handles reading and drafting, and you approve anything that reaches a customer.',
     signsTitle: 'Sound familiar?',
     signs: [
+      'The same customer or job details get typed into more than one system.',
+      'Someone exports a spreadsheet every week just to move data somewhere else.',
       'Leads arrive by email, your website and phone, and some wait too long or get missed.',
-      'Customers keep asking where their project stands, and updating them by hand eats your day.',
-      'You paste numbers or lists into AI to add them up or look things up, and have to double-check the answer.',
-      'You use AI every day but retype the same prompts, and the good ones live in one person’s head.',
+      'Your inbox runs your day, and the same kinds of replies get written from scratch.',
+      'Follow-ups and reminders depend on someone remembering.',
       'You’ve been pitched “AI agents” and can’t tell what’s real, what it costs, or what could go wrong.',
-      'Employees are already using it, and nobody has set any rules.',
-      'You’re not sure where AI would help your business, or how to start.',
+      'Employees are already using AI, and nobody has set any rules.',
       'You’d like AI working in your business but don’t have the time to learn it or set it up yourself.',
     ],
-    includesTitle: 'What you get',
+    focus: {
+      title: 'Three ways I can help',
+      intro: 'Start with whichever one costs you the most time. If you’re not sure, tell me about your week and I’ll say where I’d begin.',
+      items: [
+        { t: 'Connect your tools', d: 'Your website, email, CRM, job tracker and accounting share the same details, so nobody types them twice. Often this uses software you already pay for.' },
+        { t: 'Set up an AI assistant', d: 'It can sort your inbox, draft replies, help with scheduling and do research. I set it up around the way you work, then show you how to use it and check what it does.' },
+        { t: 'Build a full workflow', d: 'Several steps joined together, such as lead intake: the request is logged, a reply is drafted, you approve it, and follow-ups happen on time.' },
+      ],
+    },
+    includesTitle: 'What’s included',
     includes: [
-      'A Workflow Checkup with an AI focus: a step-by-step review of how a process runs today',
-      'A written report that says, for each step, whether it should use AI, a script or automation, or stay manual, and why',
-      'An honest range of time saved for each, based on your own tasks',
+      'A review of how the work runs today, and which steps should use a script, use AI or stay manual',
+      'Integrations and automations, built and tested, with a manual fallback',
+      'For an AI assistant: two or three jobs to start with, instructions written for your business, and only the account access those jobs need',
+      'Replies saved as drafts for you to send, until you decide otherwise',
       'Clear rules for what information should never go into AI tools',
-      'Then, for the steps you choose, a build quoted from the plan: workflows such as lead intake and sorting, follow-up reminders, notifications and customer status updates',
-      'Scripts and automation for the exact jobs (routing, totals, lookups, record updates), so the result is the same every time, with no drift and no AI cost',
-      'AI only for the language and judgment steps, such as reading a message, summarizing it or drafting a reply, with a person approving anything that goes to a customer',
-      'Logging and checks, so you can see what ran, what it decided and what failed',
-      'A before-and-after check on time spent, so you can see what it really saves',
-      'Templates, a one-page usage guide and a hand-off walkthrough, written for your business',
+      'For larger workflows: logging and checks, so you can see what ran and what failed',
+      'Plain-language documentation and a hand-off walkthrough for you or your team',
+      'A check-in after a couple of weeks of real use, to adjust what isn’t working',
     ],
     processTitle: 'How it works',
     process: [
-      { title: 'Listen', text: 'A quick call or text about your business and what you want from AI, then a longer call if it needs one.' },
-      { title: 'Evaluate', text: 'The Workflow Checkup, AI focus: a written report on what uses AI, what uses a script and what stays manual.' },
-      { title: 'Build', text: 'Set up the workflows you choose, with logging, checks and a person approving customer-facing messages.' },
-      { title: 'Hand off', text: 'A walkthrough for your team and support as you put it to use.' },
+      { title: 'Listen', text: 'A quick call or text about your business and where the time goes, then a longer call if it needs one.' },
+      { title: 'Plan', text: 'We pick the first jobs and agree on scope and price in writing. Larger projects usually start with a Workflow Checkup.' },
+      { title: 'Build', text: 'I connect, set up and test everything, with you approving anything customer-facing.' },
+      { title: 'Hand off', text: 'A walkthrough, a short written guide, and a check-in once you’ve used it for real. The accounts are yours.' },
     ],
     stance:
-      'AI is a tool that makes mistakes. I use it for language and judgment, scripts for anything exact, and a person checks what reaches your customers.',
+      'AI is a tool that makes mistakes. I use it for reading, drafting and research, scripts for anything exact, and a person checks what reaches your customers.',
     faqs: [
       {
-        q: 'How is this different from automation?',
-        a: 'Automation connects your tools so data moves on its own. This service starts one step earlier: it decides which steps in a process need AI at all, and builds the ones that do, usually combined with automation. If every step in your process is exact and rule-based, you may only need the Automation service, and I’ll tell you.',
-      },
-      {
-        q: 'What does a workflow like lead intake actually do?',
-        a: 'For example, an inquiry arrives by form or email, a script logs it and notifies you, AI summarizes it and drafts a reply, you approve it, and the customer gets status updates as the project moves along. The exact steps depend on your business. The checkup plan lays them out, and you decide which to build.',
+        q: 'What can an AI assistant actually do for me?',
+        a: 'It can sort new email by what needs you, draft replies in your style, help find meeting times, summarize long threads and research a question before a call. What’s possible depends on the tool and the accounts you connect, so I test each job with you before you rely on it.',
       },
       {
         q: 'Will AI send messages to my customers on its own?',
         a: 'Not unless you want it to, and I usually advise against it at first. I set it up so a person approves anything customer-facing until it has earned your trust, and so you can see what was sent. Texting and calling customers also come with consent rules. I’ll point out where they may apply, and a lawyer can confirm.',
       },
       {
-        q: 'I don’t know much about AI. Is that a problem?',
-        a: 'No. Most people running a business or a department don’t, and don’t have the time to learn it on top of their job. I explain what each piece does in plain language, handle the setup, and leave you with a one-page guide and a walkthrough, so you can use it and check its work without becoming an expert.',
+        q: 'Is it safe to connect our email and business information?',
+        a: 'Not all of it, and not with every tool. I give the assistant the least access it needs, check which settings and plans protect your data, and set rules for what should never go in. Incoming email can also contain text written to trick an assistant, which is another reason to start with drafts only. If you handle medical, legal or other regulated information, we check the rules before connecting anything.',
       },
       {
         q: 'Why not just use AI for everything?',
-        a: 'AI is good at language and judgment, but it can drift on exact work like adding up invoices or looking up a price. For jobs like that, I build a small script or form that gives the same answer every time, runs instantly, and costs nothing per use.',
+        a: 'AI is good with language, but it can drift on exact work like adding up invoices or looking up a price. For jobs like that, I build a small script or form that gives the same answer every time, with no AI cost.',
       },
       {
         q: 'Do you recommend a particular AI tool?',
         a: 'I recommend what fits your work and budget, which is sometimes a tool you already pay for. Tools change quickly, so I build the checks and habits around the work, not around one product.',
       },
       {
-        q: 'Is it safe to put our business information into AI tools?',
-        a: 'Not all of it. A big part of the setup is defining what should never be pasted in, and which settings and plans protect your data. I’m not a lawyer, so for legal or regulatory questions I’ll tell you when to ask one.',
-      },
-      {
-        q: 'How much will we save?',
-        a: 'It depends on the work, so I give honest ranges from your own tasks, not promises. In my own business, AI-assisted quoting cut quoting hours by roughly 30–40%, and I verify everything it produces.',
-      },
-      {
-        q: 'Will AI replace my staff?',
-        a: 'That isn’t the goal and not what I recommend. The aim is to remove busywork so people can spend time on the work that needs them.',
-      },
-      {
-        q: 'Can you work with my whole team?',
-        a: 'Yes. Every setup includes a hand-off walkthrough, and I can run a longer team session on request, in person around Spokane or remotely. I’m open to discussing travel to a customer in certain cases.',
-      },
-    ],
-  },
-  {
-    slug: 'automation-integrations',
-    title: 'Automation & Integrations',
-    seoTitle: 'Business Process Automation',
-    icon: 'plug',
-    summary: 'Find the manual process behind the busywork, then connect the tools so the data moves on its own.',
-    price: 'Quoted after we talk',
-    priceNote: `It starts with a quick call or text. Projects are quoted as a fixed price once the scope is clear, often after a Workflow Checkup. A single small automation is a modest job, and larger connected sets cost more. ${TAX}`,
-    metaDescription:
-      'Workflow automation and software integrations for small and mid-size businesses: connect your existing tools and cut double data entry.',
-    heroTitle: 'Make your tools talk to each other.',
-    heroLead:
-      'Most businesses don’t need new software. They need the software they have to stop making people re-type things. I look at a manual process from start to finish, then connect your tools so the data moves on its own.',
-    signsTitle: 'Signs you need this',
-    signs: [
-      'A lead starts in a spreadsheet, its status is tracked there, then the quote and invoice are rebuilt by hand in your accounting software.',
-      'The same customer or job details get typed into more than one system.',
-      'Someone exports a spreadsheet every week just to move data somewhere else.',
-      'Follow-ups and reminders depend on someone remembering.',
-    ],
-    includesTitle: 'What’s included',
-    includes: [
-      'A map of the process from first contact to paid invoice, and every step that’s done by hand',
-      'A simpler setup, often using tools you already pay for, such as leads and documentation in one place that syncs to your accounting software when something is created',
-      'Integrations between your tools, built and tested',
-      'Automation of the repetitive steps, with a manual fallback',
-      'Plain-language documentation of what runs and why',
-      'A hand-off session so your team knows how it works',
-    ],
-    processTitle: 'How a project runs',
-    process: [
-      { title: 'Listen', text: 'A quick call or text about the business and the problem, then a longer call if it needs one.' },
-      { title: 'Diagnose', text: 'Agree on scope and price in writing, usually after a Workflow Checkup.' },
-      { title: 'Fix', text: 'Fixed-scope work with regular check-ins, so you see progress.' },
-      { title: 'Hand off', text: 'Documentation, training, and the accounts are yours.' },
-    ],
-    faqs: [
-      {
         q: 'Can you work with the software I already pay for?',
         a: 'Usually, yes. Making what you have work better is often cheaper than replacing it.',
       },
       {
-        q: 'How is this different from your AI service?',
-        a: 'Automation starts with a manual process and connects your tools so the data moves without anyone retyping it. The AI service starts with how you’re using AI today, often a manual task with a prompt bolted on, and decides what to keep, what to replace with a script, and what to leave alone. They overlap sometimes, since fixing AI use can mean building an automation, but they start from different places.',
+        q: 'I don’t know much about AI. Is that a problem?',
+        a: 'No. I explain what each piece does in plain language, handle the setup, and leave you with a short guide and a walkthrough. I can also run a session for your whole team, in person around Spokane or remotely.',
+      },
+      {
+        q: 'How much time will it save?',
+        a: 'It depends on the work, so I give honest ranges from your own tasks, not promises. In my own business, AI-assisted quoting cut quoting hours by roughly 30–40%, and I verify everything it produces.',
       },
       {
         q: 'What happens if a connected tool changes?',
@@ -680,7 +632,6 @@ const displayOrder = [
   'software-rescue',
   'custom-software',
   'automation-integrations',
-  'ai-implementation',
   'dashboards-reporting',
   'software-cost-review',
   'workflow-checkup',
