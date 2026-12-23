@@ -177,7 +177,7 @@ export const services: Service[] = [
       'Business automation and practical AI: connect the tools you have, cut double entry, and set up an AI assistant for your inbox, replies and research.',
     heroTitle: 'Less retyping. Less inbox. Nothing sent without you.',
     heroLead:
-      'I look at how your work actually flows, then take the busywork out of it. That can mean connecting your tools so the data moves on its own, or setting up an AI assistant that sorts your inbox and drafts replies. Exact jobs get a plain script, AI handles reading and drafting, and you approve anything that reaches a customer.',
+      'I help small and mid-size businesses automate the busywork and put AI to practical use. That can mean connecting your tools so the data moves on its own, or setting up an AI assistant that sorts your inbox and drafts replies. Exact jobs get a plain script, AI handles reading and drafting, and you approve anything that reaches a customer.',
     signsTitle: 'Sound familiar?',
     signs: [
       'The same customer or job details get typed into more than one system.',
@@ -229,7 +229,7 @@ export const services: Service[] = [
       },
       {
         q: 'Is it safe to connect our email and business information?',
-        a: 'Not all of it, and not with every tool. I give the assistant the least access it needs, check which settings and plans protect your data, and set rules for what should never go in. Incoming email can also contain text written to trick an assistant, which is another reason to start with drafts only. If you handle medical, legal or other regulated information, we check the rules before connecting anything.',
+        a: 'It can be, with limits on what you connect and which tool you use. I give the assistant the least access it needs, check which settings and plans protect your data, and set rules for what should never go in. Incoming email can also contain text written to trick an assistant, which is another reason to start with drafts only. If you handle medical, legal or other regulated information, we check the rules before connecting anything.',
       },
       {
         q: 'Why not just use AI for everything?',
