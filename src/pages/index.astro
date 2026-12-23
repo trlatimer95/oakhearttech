@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoToggle from '../components/DemoToggle.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import CTABand from '../components/CTABand.astro';
@@ -247,6 +248,7 @@ const faqs = [
           <div class="screen">
             <div class="vp">
               <iframe
+                id="rescue-demo"
                 data-src="/console/"
                 title="Animated example of a software rescue: an inherited order system is taken over, the cause of its lost orders is found and fixed, and the number lost each week drops to zero"
                 tabindex="-1"></iframe>
@@ -255,6 +257,9 @@ const faqs = [
           <p class="mt-5 text-center text-[0.8rem] text-[#7f8aa3]">
             A made-up rescue: the cause found, the fix made, and the result on the owner's dashboard.
           </p>
+          <div class="mt-4 text-center">
+            <DemoToggle frame="rescue-demo" dark />
+          </div>
         </div>
       </div>
 

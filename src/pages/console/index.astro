@@ -79,12 +79,13 @@ const steps = [
     </div>
 
     <script>
+      import { sleep, ended } from '../../scripts/demo-frame';
+
       // ?still shows a single frozen frame; reduced-motion users get the same.
       const still =
         new URLSearchParams(location.search).has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
       const $ = (s: string) => document.querySelector(s) as HTMLElement;
       const $$ = (s: string) => [...document.querySelectorAll(s)] as HTMLElement[];
-      const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
       const CLOCK = ['Day 1', 'Day 2', 'Day 4', 'Day 5', 'Week 2', 'Week 3', 'Week 4'];
       const STAGE = ['Assessing', 'Assessing', 'Diagnosed', 'Stabilizing', 'Fixing', 'Fixing', 'Handed over'];
@@ -166,11 +167,15 @@ const steps = [
         setStep(6, false);
       } else {
         // Play twice, then rest on the finished job rather than looping behind the headline forever.
+        // The button on the page can then play it once more.
+        const again = async () => {
+          await play();
+          ended(again);
+        };
         (async () => {
-          for (let i = 0; i < 2; i++) {
-            await play();
-            if (i === 0) await sleep(5000);
-          }
+          await play();
+          await sleep(5000);
+          await again();
         })();
       }
     </script>
@@ -212,8 +217,9 @@ const steps = [
       .who span { display: block; font-size: 14px; color: var(--mu); }
       .who .pill-stage { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--sc); border: 1px solid rgb(159 179 217 / 0.35); padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
       .who .pill-stage.paid { color: var(--pp); border-color: rgb(127 207 152 / 0.5); background: rgb(127 207 152 / 0.12); }
-      .step { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; height: 53px; border-top: 1px solid var(--line); opacity: 0.3; transition: opacity 0.3s, background 0.3s; }
-      .step.done, .step.active { opacity: 1; }
+      .step { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; height: 53px; border-top: 1px solid var(--line); }
+      /* Steps still to come are muted by color, not opacity, so they stay readable. */
+      .step:not(.done, .active) .nm { color: var(--mu); font-weight: 500; }
       .ic { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #44506a; display: flex; align-items: center; justify-content: center; }
       .step.done .ic { background: var(--pp); border-color: var(--pp); }
       .step.done .ic::after { content: ''; width: 9px; height: 5px; border-left: 2.5px solid #0b1529; border-bottom: 2.5px solid #0b1529; transform: rotate(-45deg) translate(1px, -1px); }
@@ -266,9 +272,10 @@ const steps = [
         .ch b { font-size: 17px; }
         .ch span { font-size: 15px; }
       }
+      .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
       @media (prefers-reduced-motion: reduce) {
         .step.active .ic { animation: none; }
-        .bar, .status, .issue, .step { transition: none; }
+        .bar, .status, .issue { transition: none; }
       }
     </style>
   </body>

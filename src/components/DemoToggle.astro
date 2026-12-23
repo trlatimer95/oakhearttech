@@ -1,0 +1,45 @@
+---
+// Pause button for an animated example in a frame. The frames can't be clicked or focused, so the button lives on the
+// page and sends messages to src/scripts/demo-frame.ts. Hidden for reduced-motion visitors, who see a still picture.
+interface Props {
+  // The id of the iframe it controls.
+  frame: string;
+  dark?: boolean;
+}
+const { frame, dark = false } = Astro.props;
+---
+
+<button
+  type="button"
+  data-demo-toggle={frame}
+  class:list={[
+    'min-h-11 cursor-pointer rounded-lg border-2 px-4 py-2 text-sm font-semibold transition-colors motion-reduce:hidden',
+    dark ? 'border-paper/60 text-paper hover:border-paper hover:bg-white/10' : 'border-royal text-royal hover:bg-royal hover:text-white',
+  ]}>Pause animation</button
+>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-demo-toggle]').forEach((button) => {
+    const frame = document.getElementById(button.dataset.demoToggle!) as HTMLIFrameElement;
+    let state: 'playing' | 'paused' | 'ended' = 'playing';
+    const send = (demo: string) => frame.contentWindow?.postMessage({ demo }, location.origin);
+    const set = (s: typeof state) => {
+      state = s;
+      button.textContent = { playing: 'Pause animation', paused: 'Play animation', ended: 'Play again' }[s];
+    };
+    button.addEventListener('click', () => {
+      if (state === 'playing') {
+        send('pause');
+        set('paused');
+      } else {
+        send(state === 'ended' ? 'replay' : 'play');
+        set('playing');
+      }
+    });
+    addEventListener('message', (e) => {
+      if (e.origin === location.origin && e.source === frame.contentWindow && e.data?.demo === 'ended') set('ended');
+    });
+    // The frame loads late, so repeat the choice if it was paused before then.
+    frame.addEventListener('load', () => state === 'paused' && send('pause'));
+  });
+</script>

@@ -66,9 +66,9 @@ import '@fontsource-variable/inter';
           <div class="ph" style="margin-top: 22px"><b>QuickBooks</b><span>created by the agent</span></div>
           <div class="msg" style="padding: 14px 18px">
             <div style="display: flex; justify-content: space-between; font-size: 14px"><span><b style="font-size: 15px">Estimate E-2187</b> · Dana Whitfield</span><span class="warn" style="color: var(--sc)">Draft · not sent</span></div>
-            <div class="fr est" style="opacity: 1; grid-template-columns: 1fr auto; margin-top: 8px"><span class="v">On-site assessment</span><span class="k">No charge</span></div>
-            <div class="fr est" style="opacity: 1; grid-template-columns: 1fr auto"><span class="v">Deck board replacement</span><span class="k">After visit</span></div>
-            <div class="fr est" style="opacity: 1; grid-template-columns: 1fr auto; padding-bottom: 0"><span class="v">Railing post repair</span><span class="k">After visit</span></div>
+            <div class="fr est" style="grid-template-columns: 1fr auto; margin-top: 8px"><span class="v">On-site assessment</span><span class="k">No charge</span></div>
+            <div class="fr est" style="grid-template-columns: 1fr auto"><span class="v">Deck board replacement</span><span class="k">After visit</span></div>
+            <div class="fr est" style="grid-template-columns: 1fr auto; padding-bottom: 0"><span class="v">Railing post repair</span><span class="k">After visit</span></div>
           </div>
         </div>
 
@@ -93,6 +93,8 @@ import '@fontsource-variable/inter';
     </div>
 
     <script>
+      import { sleep } from '../../scripts/demo-frame';
+
       const DRAFT = `Hi Dana,
 
 Thanks for reaching out. Soft boards by the stairs and a loose railing post are worth looking at soon, so I'd like to get you on the schedule this week.
@@ -138,9 +140,7 @@ Sample Co. · (509) 555-0100`;
         $('#note').textContent = on ? 'Ready for your review · nothing sent yet' : 'Waiting for draft…';
         const s6 = $('.step[data-i="6"]');
         s6.classList.toggle('active', on);
-        s6.style.opacity = on ? '1' : '';
       }
-      const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
       const t0 = Date.parse('2026-10-29T10:41:52');
       let clockOff = 0;
       const tick = () =>
@@ -241,8 +241,10 @@ Sample Co. · (509) 555-0100`;
       .ph b { font: 700 12px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mu); }
       .ph span { font-size: 13px; color: var(--mu); }
       .ph .id { font: 600 13px var(--mono); color: #cbd5ea; background: rgb(255 255 255 / 0.06); padding: 3px 8px; border-radius: 5px; }
-      .step { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); opacity: 0.28; transition: opacity 0.35s; }
-      .step.done, .step.active { opacity: 1; }
+      .step { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
+      /* Steps still to come are muted by color, not opacity, so they stay readable. */
+      .step:not(.done, .active) .nm { color: var(--mu); font-weight: 500; }
+      .step:not(.done, .active, .wait) .ts { visibility: hidden; }
       .ic { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #44506a; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
       .step.done .ic { background: var(--pp); border-color: var(--pp); }
       .step.done .ic::after { content: ''; width: 10px; height: 6px; border-left: 2.5px solid #0b1529; border-bottom: 2.5px solid #0b1529; transform: rotate(-45deg) translate(1px, -1px); }
@@ -255,7 +257,7 @@ Sample Co. · (509) 555-0100`;
       .l-sc { color: var(--sc); background: rgb(159 179 217 / 0.12); }
       .l-ai { color: var(--ai); background: rgb(216 180 110 / 0.13); }
       .l-pp { color: var(--pp); background: rgb(127 207 152 / 0.12); }
-      .ts { font: 12.5px var(--mono); color: #6f7a90; margin-top: 6px; text-align: right; }
+      .ts { font: 12.5px var(--mono); color: var(--mu); margin-top: 6px; text-align: right; }
       .trace { position: absolute; left: 22px; right: 22px; bottom: 18px; background: #08101f; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 12.5px/1.65 var(--mono); color: #7d879b; height: 150px; overflow: hidden; }
       .trace .k { color: #aeb8cc; }
       .trace .g { color: var(--pp); }
@@ -269,8 +271,8 @@ Sample Co. · (509) 555-0100`;
       .body { font-size: 15.5px; line-height: 1.55; color: #d7deeb; margin-top: 12px; }
       .body mark { background: rgb(216 180 110 / 0.18); color: #f1dfb8; border-radius: 3px; padding: 0 2px; }
       .fields { margin-top: 16px; }
-      .fr { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; opacity: 0.25; transition: opacity 0.35s; }
-      .fr.on { opacity: 1; }
+      .fr { display: grid; grid-template-columns: 130px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; }
+      .fr:not(.on, .est) :is(.v, .ok, .warn) { visibility: hidden; }
       .fr .k { color: var(--mu); font-size: 13.5px; }
       .fr .v { font-weight: 500; }
       .ok { color: var(--pp); font-size: 12.5px; font-weight: 600; }
@@ -286,17 +288,20 @@ Sample Co. · (509) 555-0100`;
       .drafting i:nth-child(3) { animation-delay: 0.3s; }
       @keyframes bob { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
       .checks { border-top: 1px solid var(--line); padding-top: 12px; }
-      .ck { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #cbd5ea; padding: 6px 0; opacity: 0.25; transition: opacity 0.35s; }
-      .ck.on { opacity: 1; }
+      .ck { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #cbd5ea; padding: 6px 0; }
+      .ck:not(.on) { color: var(--mu); }
+      .ck:not(.on) .b { background: transparent; border-color: #44506a; }
+      .ck:not(.on) .b::after { display: none; }
       .ck .b { flex: none; width: 18px; height: 18px; border-radius: 5px; background: rgb(127 207 152 / 0.18); border: 1.5px solid var(--pp); margin-top: 1px; position: relative; }
       .ck .b::after { content: ''; position: absolute; left: 4px; top: 3px; width: 7px; height: 4px; border-left: 2px solid var(--pp); border-bottom: 2px solid var(--pp); transform: rotate(-45deg); }
       .ck small { color: var(--mu); display: block; font-size: 12.5px; margin-top: 1px; }
       .btns { position: absolute; left: 22px; right: 22px; bottom: 20px; display: flex; gap: 12px; align-items: center; }
       .btn { font: 600 15px var(--sans); padding: 13px 20px; border-radius: 10px; border: 1.5px solid rgb(255 255 255 / 0.18); color: #dfe5f0; background: transparent; }
-      .btn.pri { background: var(--pp); border-color: var(--pp); color: #0b1529; opacity: 0.35; transition: opacity 0.3s; }
-      .btn.pri.ready { opacity: 1; animation: glow 1.8s infinite; }
+      .btn.pri { color: var(--mu); }
+      .btn.pri.ready { background: var(--pp); border-color: var(--pp); color: #0b1529; animation: glow 1.8s infinite; }
       @keyframes glow { 0% { box-shadow: 0 0 0 0 rgb(127 207 152 / 0.55); } 70% { box-shadow: 0 0 0 12px rgb(127 207 152 / 0); } 100% { box-shadow: 0 0 0 0 rgb(127 207 152 / 0); } }
       .btns .note { margin-left: auto; font-size: 13px; color: var(--mu); }
+      .paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
       @media (prefers-reduced-motion: reduce) {
         .dot, .step.active .ic, .caret, .drafting i, .btn.pri.ready { animation: none; }
       }

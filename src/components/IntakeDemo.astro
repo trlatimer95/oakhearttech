@@ -1,0 +1,23 @@
+---
+// The animated intake example, with a pause button. Hidden on phones, where the text would be too small to read.
+import DemoToggle from './DemoToggle.astro';
+---
+
+<div class="wrap hidden pb-16 md:block md:pb-24">
+  <h2 class="text-3xl md:text-4xl">What an intake workflow looks like</h2>
+  <div class="mt-6 aspect-video overflow-hidden rounded-xl border border-line bg-[#0b1529] shadow-sm">
+    <iframe
+      id="intake-demo"
+      src="/console/intake/"
+      title="Animated example: an intake agent reads a new request, checks it against the rules, and drafts a reply for approval"
+      loading="lazy"
+      tabindex="-1"
+      class="pointer-events-none h-full w-full border-0"></iframe>
+  </div>
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+    <p class="text-sm text-muted">
+      A made-up example. Every step is either a script, AI, or you, and nothing is sent until you approve it.
+    </p>
+    <DemoToggle frame="intake-demo" />
+  </div>
+</div>
